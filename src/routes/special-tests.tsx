@@ -1669,6 +1669,319 @@ const elbowProtocols: Record<string, Partial<Test>> = {
 };
 for (const t of tests) { if (t.region === "Elbow" && elbowProtocols[t.name]) Object.assign(t, elbowProtocols[t.name], {catalogOnly:false}); }
 
+
+const wristProtocols: Record<string, Partial<Test>> = {
+  "Phalen Test": {
+    "purpose": "Provokes median-nerve symptoms at the carpal tunnel through sustained wrist flexion.",
+    "patient": "Seated with forearms supported; bring the backs of both hands together with wrists flexed.",
+    "therapist": "Demonstrate the position and observe symptom distribution and time to onset.",
+    "steps": [
+      "Ask the patient to bring the backs of the hands together, allowing both wrists to flex.",
+      "Keep fingers relaxed and avoid forcing the wrists.",
+      "Maintain the position for up to 60 seconds or stop when familiar symptoms appear.",
+      "Ask whether tingling/numbness occurs in the thumb, index, middle or radial half of ring finger."
+    ],
+    "positive": "Reproduction of familiar median-nerve distribution paresthesia.",
+    "meaning": "May support carpal tunnel syndrome but does not confirm it; sensory distribution and other examination findings matter.",
+    "caution": "Stop if symptoms are severe or persist after release."
+  },
+  "Tinel Sign at the Wrist": {
+    "purpose": "Screens for median nerve irritability at the carpal tunnel.",
+    "patient": "Seated with forearm supinated and wrist supported in a neutral position.",
+    "therapist": "Identify the median nerve region at the volar wrist and tap lightly.",
+    "steps": [
+      "Explain the test and ask the patient to report any tingling.",
+      "Tap gently over the median nerve at the carpal tunnel several times.",
+      "Ask whether symptoms radiate into the thumb, index, middle or radial half of ring finger.",
+      "Compare with the other wrist and record symptom distribution."
+    ],
+    "positive": "Electric tingling or paresthesia in the median nerve distribution distal to the wrist.",
+    "meaning": "A supportive but imperfect finding; a negative Tinel sign does not exclude carpal tunnel syndrome.",
+    "caution": "Use light tapping only; avoid repeated forceful percussion."
+  },
+  "Carpal Compression Test (Durkan)": {
+    "purpose": "Provokes median nerve symptoms by applying direct pressure over the carpal tunnel.",
+    "patient": "Seated with forearm supinated and wrist neutral or slightly extended.",
+    "therapist": "Place both thumbs over the carpal tunnel at the volar wrist, avoiding excessive pressure.",
+    "steps": [
+      "Explain the test and identify the carpal tunnel region.",
+      "Apply steady, gentle-to-moderate pressure over the tunnel for up to 30 seconds.",
+      "Ask whether familiar tingling or numbness develops in the median-nerve digits.",
+      "Stop when symptoms appear and record time and distribution."
+    ],
+    "positive": "Reproduction of familiar median-nerve paresthesia in the hand.",
+    "meaning": "May support carpal tunnel syndrome; interpret with history, sensory/motor findings and other tests.",
+    "caution": "Avoid excessive pressure and stop if pain or persistent numbness occurs."
+  },
+  "Hand Symptom Diagram (Katz)": {
+    "purpose": "Documents the distribution of hand symptoms to help classify a pattern consistent with carpal tunnel syndrome.",
+    "patient": "Seated; provide a hand diagram and ask the patient to mark symptoms independently.",
+    "therapist": "Explain the diagram without leading the patient's responses.",
+    "steps": [
+      "Ask the patient to shade areas of numbness, tingling, pain or reduced sensation on the hand diagram.",
+      "Clarify which fingers and palmar/dorsal surfaces are affected.",
+      "Record night symptoms, activity triggers and whether symptoms extend proximally.",
+      "Score or classify only using the validated diagram criteria used by your service."
+    ],
+    "positive": "A symptom distribution matching the validated median-nerve/carpal tunnel pattern.",
+    "meaning": "A symptom mapping tool, not a physical provocation test; use as one part of assessment.",
+    "caution": "Do not infer a diagnosis from the diagram alone; consider cervical radiculopathy and peripheral neuropathy."
+  },
+  "Median Nerve Territory Sensory Test": {
+    "purpose": "Assesses light-touch or protective sensation in the median nerve distribution.",
+    "patient": "Seated with hands supported and eyes closed during sensory comparison.",
+    "therapist": "Use a consistent sensory tool and compare corresponding points on both hands.",
+    "steps": [
+      "Explain the sensation and demonstrate with eyes open first.",
+      "Ask the patient to close their eyes and identify when/where they feel the stimulus.",
+      "Test standardized median-nerve sensory points, such as the palmar index fingertip, comparing sides.",
+      "Document modality, sites, asymmetry and reliability of responses."
+    ],
+    "positive": "Reduced or altered sensation in the median-nerve territory compared with the opposite side or expected baseline.",
+    "meaning": "May indicate median neuropathy but does not localize the lesion alone; map other nerve territories too.",
+    "caution": "Use safe sensory tools; avoid sharp objects or testing over injured skin."
+  },
+  "Abductor Pollicis Brevis Strength Test": {
+    "purpose": "Assesses motor function of the median-innervated thenar muscle, abductor pollicis brevis.",
+    "patient": "Seated with forearm supinated and hand supported, thumb resting beside the palm.",
+    "therapist": "Stabilize the hand and apply resistance to the thumb in the direction opposite palmar abduction.",
+    "steps": [
+      "Ask the patient to lift the thumb perpendicular to the plane of the palm (palmar abduction).",
+      "Observe for substitution such as thumb extension or wrist movement.",
+      "Apply gentle resistance at the proximal phalanx toward the palm while the patient maintains abduction.",
+      "Compare sides and grade strength using a standardized MMT scale."
+    ],
+    "positive": "Weakness or inability to perform isolated palmar abduction compared with the other side.",
+    "meaning": "May indicate median nerve motor involvement or local thenar pathology; correlate with sensation and other findings.",
+    "caution": "Avoid painful resistance and distinguish weakness from thumb joint pain or stiffness."
+  },
+  "Hand Elevation Test (Ahn)": {
+    "purpose": "Provokes symptoms associated with carpal tunnel syndrome during sustained hand elevation.",
+    "patient": "Seated or standing with both hands elevated above head level.",
+    "therapist": "Explain the position and observe symptoms; no manual force is required.",
+    "steps": [
+      "Ask the patient to raise both hands overhead with wrists neutral.",
+      "Maintain the position for up to two minutes or stop when familiar symptoms appear.",
+      "Ask about tingling/numbness and identify the affected fingers.",
+      "Compare sides and document onset time."
+    ],
+    "positive": "Reproduction of familiar median-nerve distribution symptoms during elevation.",
+    "meaning": "An adjunctive provocative maneuver with limited standalone value; use with established clinical assessment.",
+    "caution": "Stop if shoulder pain, dizziness or significant hand symptoms occur."
+  },
+  "Semmes-Weinstein Monofilament Test": {
+    "purpose": "Quantifies cutaneous pressure-threshold sensation and screens for sensory loss.",
+    "patient": "Seated with hand supported and eyes closed after instruction.",
+    "therapist": "Use calibrated monofilaments according to the manufacturer's protocol and a standardized testing map.",
+    "steps": [
+      "Explain and demonstrate the sensation on an area with normal feeling.",
+      "With eyes closed, apply the filament perpendicular to the skin until it just bends, then release.",
+      "Test selected fingertip/palmar sites in randomized order, avoiding callus or scars where possible.",
+      "Record the thinnest filament perceived at each site and compare with norms/other hand."
+    ],
+    "positive": "Failure to perceive a filament at a threshold expected for the tested site or a clear side-to-side difference.",
+    "meaning": "Provides a sensory threshold measure; interpretation depends on the filament set, site and validated norms.",
+    "caution": "Do not use damaged filaments; avoid broken/infected skin and do not puncture the skin."
+  },
+  "WHAT Test": {
+    "purpose": "Provokes pain associated with first dorsal compartment tendinopathy (de Quervain tenosynovitis).",
+    "patient": "Seated with forearm supported, wrist neutral and thumb positioned for resisted abduction.",
+    "therapist": "Stabilize the forearm and apply gradual resistance to thumb abduction.",
+    "steps": [
+      "Position the wrist neutral and thumb abducted in the plane of the palm as standardized.",
+      "Ask the patient to abduct the thumb against gentle resistance.",
+      "Palpate/monitor the first dorsal compartment region near the radial styloid if appropriate.",
+      "Record whether familiar localized radial wrist pain is reproduced."
+    ],
+    "positive": "Reproduction of familiar pain over the first dorsal compartment during resisted thumb abduction.",
+    "meaning": "May support de Quervain tendinopathy; combine with history and other findings.",
+    "caution": "Use gentle resistance; stop if sharp pain occurs."
+  },
+  "Eichhoff Test": {
+    "purpose": "Stretches the first dorsal compartment tendons to provoke symptoms associated with de Quervain tenosynovitis.",
+    "patient": "Seated with forearm supported; thumb folded gently into the palm and fingers wrapped over it.",
+    "therapist": "Support the wrist and guide ulnar deviation slowly.",
+    "steps": [
+      "Ask the patient to place the thumb across the palm and gently close the fingers over it.",
+      "Stabilize the forearm and slowly move the wrist toward ulnar deviation.",
+      "Stop at symptom onset or firm resistance.",
+      "Ask whether familiar pain is localized over the radial styloid/first dorsal compartment."
+    ],
+    "positive": "Familiar localized radial styloid pain during the stretch.",
+    "meaning": "Can provoke first dorsal compartment symptoms but may be positive in people without de Quervain disease; interpret cautiously.",
+    "caution": "Do not force ulnar deviation; this maneuver can be painful even in healthy wrists."
+  },
+  "Finkelstein Test": {
+    "purpose": "Provokes first dorsal compartment symptoms associated with de Quervain tenosynovitis.",
+    "patient": "Seated with forearm supported and thumb relaxed.",
+    "therapist": "Stabilize the forearm and gently guide the wrist into ulnar deviation using the standardized Finkelstein method.",
+    "steps": [
+      "Position the thumb comfortably and explain that the maneuver may reproduce symptoms.",
+      "Stabilize the forearm and gently move the wrist toward ulnar deviation while controlling the thumb according to the standardized technique.",
+      "Stop when familiar pain occurs; do not add force to reach end range.",
+      "Record whether pain is localized over the radial styloid."
+    ],
+    "positive": "Familiar pain over the first dorsal compartment/radial styloid.",
+    "meaning": "Supports de Quervain-related pain when consistent with history; distinguish the original Finkelstein technique from the self-administered Eichhoff maneuver.",
+    "caution": "Use gentle movement and stop promptly with sharp pain."
+  },
+  "Watson Test (Scaphoid Shift)": {
+    "purpose": "Assesses scapholunate ligament-related instability by observing scaphoid motion and symptom reproduction.",
+    "patient": "Seated with forearm supported and wrist relaxed.",
+    "therapist": "Stabilize the distal radius and place thumb over the scaphoid tubercle while controlling the hand.",
+    "steps": [
+      "Begin with the wrist in ulnar deviation and slight extension.",
+      "Apply gentle pressure over the scaphoid tubercle to prevent its normal flexion.",
+      "Move the wrist slowly toward radial deviation and flexion while maintaining controlled pressure.",
+      "Release pressure gently and observe for a clunk, pain or abnormal shift; compare sides."
+    ],
+    "positive": "Painful clunk or abnormal scaphoid shift compared with the opposite wrist.",
+    "meaning": "May suggest scapholunate instability; painless laxity can occur and requires clinical context.",
+    "caution": "Do not force the maneuver in acute wrist trauma or suspected scaphoid fracture."
+  },
+  "Reagan Lunotriquetral Ballottement Test": {
+    "purpose": "Assesses lunotriquetral ligament stability by testing relative movement between lunate and triquetrum.",
+    "patient": "Seated with forearm supported and wrist relaxed.",
+    "therapist": "Stabilize the lunate with one hand and grasp the triquetrum with the other.",
+    "steps": [
+      "Identify the lunate and triquetrum using anatomical landmarks.",
+      "Stabilize the lunate while gently translating the triquetrum dorsally and palmarly.",
+      "Compare excursion, endpoint and pain with the opposite wrist.",
+      "Record familiar ulnar-sided pain or abnormal laxity."
+    ],
+    "positive": "Painful increased translation or a soft/abnormal endpoint relative to the opposite wrist.",
+    "meaning": "May indicate lunotriquetral ligament injury; clinical interpretation requires corroborating findings.",
+    "caution": "Avoid forceful translation after acute trauma or suspected fracture."
+  },
+  "Ulnar Fovea Sign": {
+    "purpose": "Assesses focal tenderness in the ulnar fovea, which may be associated with TFCC or ulnotriquetral ligament pathology.",
+    "patient": "Seated with forearm supinated or neutral and wrist relaxed.",
+    "therapist": "Identify the soft spot between the ulnar styloid, flexor carpi ulnaris tendon and triquetrum.",
+    "steps": [
+      "Explain palpation and obtain consent.",
+      "Locate the ulnar fovea just distal to the ulnar head and adjacent to the ulnar styloid.",
+      "Apply gentle, focused pressure and compare with the opposite wrist.",
+      "Ask whether this reproduces the patient's familiar ulnar-sided wrist pain."
+    ],
+    "positive": "Distinct focal tenderness in the ulnar fovea reproducing familiar symptoms.",
+    "meaning": "May support TFCC/ulnotriquetral pathology but is not specific enough to diagnose a tear alone.",
+    "caution": "Use gentle pressure and avoid deep palpation over acute injury."
+  },
+  "TFCC Compression Stress Test": {
+    "purpose": "Loads the triangular fibrocartilage complex (TFCC) to assess ulnar-sided wrist pain.",
+    "patient": "Seated with forearm supported and wrist in neutral or slight ulnar deviation.",
+    "therapist": "Stabilize the forearm and apply controlled axial load through the hand while moving the wrist gently.",
+    "steps": [
+      "Explain the test and support the forearm.",
+      "Apply a gentle axial compression through the hand toward the forearm.",
+      "Add a small, controlled range of ulnar deviation and forearm rotation if tolerated.",
+      "Ask whether familiar ulnar-sided pain or clicking is reproduced."
+    ],
+    "positive": "Reproduction of familiar ulnar-sided wrist pain or painful clicking under load.",
+    "meaning": "May support TFCC-related symptoms but is not specific; consider DRUJ and ulnocarpal pathology.",
+    "caution": "Avoid compression in acute fracture, marked swelling or severe pain."
+  },
+  "Trapeziometacarpal Grind Test": {
+    "purpose": "Assesses pain and crepitus associated with thumb carpometacarpal (CMC-1) osteoarthritis.",
+    "patient": "Seated with hand supported and thumb relaxed.",
+    "therapist": "Stabilize the trapezium/first metacarpal base and grasp the proximal thumb metacarpal.",
+    "steps": [
+      "Explain the maneuver and locate the thumb CMC joint at the base of the first metacarpal.",
+      "Apply gentle axial compression along the first metacarpal toward the trapezium.",
+      "Add a small, controlled rotational arc without forcing the joint.",
+      "Ask whether familiar basal thumb pain or crepitus occurs."
+    ],
+    "positive": "Reproduction of familiar pain, sometimes with crepitus, at the thumb CMC joint.",
+    "meaning": "May support symptomatic CMC osteoarthritis; pain response should be interpreted with function and imaging when indicated.",
+    "caution": "Use minimal compression; avoid forceful grinding, especially in an acutely painful joint."
+  },
+  "Thumb Traction-Shift Test": {
+    "purpose": "Assesses thumb CMC joint translation/laxity and symptom response.",
+    "patient": "Seated with forearm supported and thumb relaxed.",
+    "therapist": "Stabilize the trapezium and grasp the base of the first metacarpal.",
+    "steps": [
+      "Stabilize the trapezium with one hand.",
+      "Apply gentle longitudinal traction to the first metacarpal.",
+      "Translate the metacarpal dorsally and palmarly within a small, comfortable range.",
+      "Compare laxity, endpoint and symptoms with the other thumb."
+    ],
+    "positive": "Painful excessive translation or an abnormal endpoint compared with the opposite side.",
+    "meaning": "May indicate CMC instability or symptomatic joint pathology; asymptomatic laxity can occur.",
+    "caution": "Avoid forceful translation in acute injury or severe CMC pain."
+  },
+  "Anatomical Snuffbox Tenderness": {
+    "purpose": "Screens for possible scaphoid fracture after wrist trauma.",
+    "patient": "Seated with wrist supported and thumb gently extended to make the anatomical snuffbox visible.",
+    "therapist": "Identify the snuffbox between the extensor pollicis longus and abductor pollicis longus/extensor pollicis brevis tendons.",
+    "steps": [
+      "Ask about a fall or direct wrist trauma and inspect for swelling/bruising.",
+      "Gently palpate the anatomical snuffbox on the dorsal-radial wrist.",
+      "Ask whether focal tenderness is present and compare with the other side.",
+      "If trauma and focal tenderness are present, arrange appropriate medical assessment/imaging."
+    ],
+    "positive": "Focal snuffbox tenderness after trauma.",
+    "meaning": "Raises suspicion for scaphoid fracture; initial radiographs can be negative, so follow local fracture pathways.",
+    "caution": "Do not repeatedly provoke pain or assume a negative palpation excludes fracture; immobilization and referral may be required."
+  },
+  "Pain on Ulnar Deviation of the Wrist": {
+    "purpose": "Assesses symptom response during wrist ulnar deviation; this is a movement finding rather than a uniquely diagnostic test.",
+    "patient": "Seated with forearm supported and wrist starting in neutral.",
+    "therapist": "Observe and guide active then, if appropriate, gentle passive ulnar deviation.",
+    "steps": [
+      "Ask the patient to actively move the wrist toward the little-finger side.",
+      "If safe, guide a small passive range without forcing end range.",
+      "Record pain location, range and any clicking.",
+      "Correlate with trauma history and other ulnar-sided wrist assessments."
+    ],
+    "positive": "Reproduction of familiar ulnar-sided wrist pain during ulnar deviation.",
+    "meaning": "Nonspecific; possible sources include TFCC, ulnocarpal joint, ECU tendon or other structures.",
+    "caution": "Avoid passive end-range stress after acute trauma or suspected fracture."
+  },
+  "Resisted Pronation-Supination Test": {
+    "purpose": "Assesses pain and strength during resisted forearm rotation; may help evaluate forearm/wrist tendon or joint symptoms.",
+    "patient": "Seated with elbow flexed to 90° and upper arm supported close to the trunk.",
+    "therapist": "Stabilize the elbow and apply gradual resistance at the distal forearm or hand.",
+    "steps": [
+      "Ask the patient to rotate the forearm into pronation against gentle resistance.",
+      "Return to neutral and test supination against gentle resistance.",
+      "Observe for pain, weakness, crepitus or compensation.",
+      "Compare sides and document exact symptom location."
+    ],
+    "positive": "Reproduction of familiar pain or weakness during resisted rotation.",
+    "meaning": "Nonspecific finding; interpret based on pain location and targeted differential assessment.",
+    "caution": "Avoid forceful rotation in acute fracture, dislocation or severe pain."
+  },
+  "ECU Synergy Test": {
+    "purpose": "Assesses extensor carpi ulnaris (ECU) tendon-related pain during resisted muscle activation.",
+    "patient": "Seated with forearm supinated, elbow flexed and wrist neutral.",
+    "therapist": "Stabilize the forearm and palpate the ECU tendon along the dorsal-ulnar wrist.",
+    "steps": [
+      "Position the forearm supinated and wrist neutral.",
+      "Ask the patient to abduct the thumb against resistance while keeping the wrist steady, creating ECU co-contraction.",
+      "Palpate the ECU tendon and ask whether familiar dorsal-ulnar wrist pain is reproduced.",
+      "Compare with the other side and note tendon snapping if present."
+    ],
+    "positive": "Familiar pain over the ECU tendon during the resisted maneuver, with or without palpable tendon movement.",
+    "meaning": "May support ECU tendinopathy or tendon instability; additional dynamic assessment may be needed.",
+    "caution": "Use gentle resistance and stop if painful snapping or acute injury is present."
+  },
+  "Thumb MCP Valgus Stress Test": {
+    "purpose": "Assesses ulnar collateral ligament integrity at the thumb metacarpophalangeal (MCP) joint.",
+    "patient": "Seated with hand supported and thumb relaxed.",
+    "therapist": "Stabilize the first metacarpal and apply controlled radial-directed force to the proximal phalanx; assess in slight flexion and extension when appropriate.",
+    "steps": [
+      "Inspect for swelling, bruising and deformity after injury.",
+      "Stabilize the first metacarpal to isolate the MCP joint.",
+      "Apply gentle valgus stress to the MCP joint in extension and, if appropriate, slight flexion.",
+      "Compare laxity and endpoint with the opposite thumb; document pain and instability."
+    ],
+    "positive": "Excessive valgus opening or absent/soft endpoint compared with the other thumb, with or without pain.",
+    "meaning": "May indicate thumb UCL injury (skier's/gamekeeper's thumb); complete tears need prompt medical evaluation.",
+    "caution": "Do not stress a grossly unstable or acutely deformed thumb; avoid forceful testing and refer if rupture is suspected."
+  }
+};
+for (const t of tests) { if (t.region === "Wrist & Hand" && wristProtocols[t.name]) Object.assign(t, wristProtocols[t.name], {catalogOnly:false}); }
+
 const regions = ["All", ...Array.from(new Set(tests.map(t=>t.region)))];
 
 type PositionGuide = {label:string;status:string;patient:string;therapist:string;steps:string[]};
