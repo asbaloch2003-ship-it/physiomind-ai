@@ -1440,6 +1440,235 @@ for (const t of tests) {
   if (protocol) Object.assign(t, protocol, {catalogOnly:false});
 }
 
+
+const elbowProtocols: Record<string, Partial<Test>> = {
+  "Hook Test": {
+    "purpose": "Screens for complete distal biceps tendon rupture.",
+    "patient": "Seated with elbow flexed to 90° and forearm supinated.",
+    "therapist": "Stand in front or beside the patient; explain the test and compare with the other arm.",
+    "steps": [
+      "Ask the patient to actively flex the elbow to 90° and fully supinate the forearm.",
+      "Approach the distal biceps tendon from the lateral side of the antecubital fossa.",
+      "Attempt to hook a finger beneath the tendon from the lateral side without force.",
+      "Compare tendon presence and contour with the unaffected side."
+    ],
+    "positive": "Unable to hook a distinct distal biceps tendon in the expected location.",
+    "meaning": "Raises concern for complete distal biceps tendon rupture; partial tears may still have a palpable tendon.",
+    "caution": "Do not repeatedly probe a painful or acutely injured elbow. Prompt medical assessment is appropriate if rupture is suspected."
+  },
+  "Biceps Crease Interval": {
+    "purpose": "Assists screening for distal biceps tendon rupture by measuring the antecubital crease-to-tendon relationship.",
+    "patient": "Seated with elbow flexed to 90° and forearm supinated.",
+    "therapist": "Stand in front and identify the antecubital crease and distal biceps tendon on both arms.",
+    "steps": [
+      "Position both elbows similarly at 90° flexion with forearms supinated.",
+      "Identify the distal biceps tendon and antecubital crease.",
+      "Measure the interval using the standardized method taught in your clinical setting.",
+      "Compare sides and document bruising, contour change and tenderness."
+    ],
+    "positive": "A larger crease-to-tendon interval on the symptomatic side may support distal biceps tendon retraction.",
+    "meaning": "An adjunctive screening measure only; measurement technique and patient anatomy affect interpretation.",
+    "caution": "Do not use as a substitute for clinical assessment or imaging when rupture is suspected."
+  },
+  "Passive Forearm Pronation Test": {
+    "purpose": "May assist assessment of distal biceps tendon injury by observing pain or altered tendon contour during passive pronation.",
+    "patient": "Seated with elbow flexed to approximately 90° and forearm initially supinated.",
+    "therapist": "Support the elbow and wrist while observing/palpating the distal biceps region gently.",
+    "steps": [
+      "Explain the maneuver and support the patient's elbow close to the trunk.",
+      "Passively pronate the forearm slowly through the available range.",
+      "Observe for pain, altered tendon contour or a palpable change at the distal biceps.",
+      "Compare with the opposite side and document symptoms."
+    ],
+    "positive": "Reproduction of focal distal biceps pain or an abnormal contour response may raise suspicion but is not independently diagnostic.",
+    "meaning": "Use only as an adjunct to history, inspection, palpation and other distal biceps assessment.",
+    "caution": "Avoid if acute rupture is suspected and the movement is painful; do not force forearm rotation."
+  },
+  "Moving Valgus Stress Test": {
+    "purpose": "Assesses medial elbow pain/laxity associated with ulnar collateral ligament (UCL) injury.",
+    "patient": "Seated or standing with shoulder abducted to about иц90° and elbow flexed beyond 90° as tolerated.",
+    "therapist": "Stand beside the patient, stabilize the shoulder and apply controlled valgus stress while moving the elbow.",
+    "steps": [
+      "Position the shoulder in approximately 90° abduction and elbow in maximal comfortable flexion.",
+      "Apply a gentle, steady valgus load to the elbow.",
+      "Maintain the load while extending the elbow through the mid-range, commonly from about 120° toward 70°.",
+      "Ask about familiar medial elbow pain and compare with the other side."
+    ],
+    "positive": "Reproduction of medial elbow pain, commonly in the 120°–70° arc, or clear asymmetric laxity.",
+    "meaning": "May support UCL pathology in the appropriate throwing/overuse history; pain and laxity should be distinguished.",
+    "caution": "Do not apply forceful valgus stress after acute trauma, suspected fracture or marked instability."
+  },
+  "Milking Maneuver": {
+    "purpose": "Provokes the medial elbow/UCL by applying valgus stress.",
+    "patient": "Seated with shoulder flexed and externally rotated, elbow flexed beyond 90°.",
+    "therapist": "Stand beside the patient and support the arm; grasp the patient's thumb or distal forearm carefully.",
+    "steps": [
+      "Position the elbow in flexion greater than 90° with the shoulder supported.",
+      "Gently pull the thumb/forearm to create a valgus force at the elbow.",
+      "Ask about familiar medial elbow pain or apprehension.",
+      "Compare with the opposite side only if safe."
+    ],
+    "positive": "Reproduction of medial elbow pain or apprehension suggesting UCL involvement.",
+    "meaning": "A supportive finding only; interpret with sport/work history, strength, range and other ligament assessment.",
+    "caution": "Use gentle force and stop with pain or apprehension; avoid in acute injury."
+  },
+  "Tinel Sign at the Cubital Tunnel": {
+    "purpose": "Screens for ulnar nerve irritability at the cubital tunnel.",
+    "patient": "Seated with elbow comfortably flexed and forearm supported.",
+    "therapist": "Stand beside the patient and identify the ulnar nerve behind the medial epicondyle.",
+    "steps": [
+      "Explain that light tapping will be used and ask the patient to report any tingling.",
+      "Gently tap over the ulnar nerve in the cubital tunnel several times.",
+      "Ask whether tingling travels into the ring and little fingers.",
+      "Compare with the other side and document the distribution."
+    ],
+    "positive": "Reproduction of tingling or electric sensations in the ulnar nerve distribution distal to the elbow.",
+    "meaning": "May indicate ulnar nerve mechanosensitivity/irritation but can occur in people without symptomatic neuropathy.",
+    "caution": "Use light tapping only; avoid repeated vigorous percussion."
+  },
+  "Elbow Flexion Test with Pressure over the Ulnar Nerve": {
+    "purpose": "Provokes the ulnar nerve at the cubital tunnel using elbow flexion and local pressure.",
+    "patient": "Seated with shoulder neutral, elbow flexed and forearm supported.",
+    "therapist": "Stand beside the patient and apply gentle pressure over the cubital tunnel while monitoring symptoms.",
+    "steps": [
+      "Ask the patient to flex the elbow to a comfortable end range.",
+      "Maintain the position while applying gentle, sustained pressure over the ulnar nerve at the cubital tunnel.",
+      "Hold for the standardized duration used by your clinic, stopping sooner if symptoms are strong.",
+      "Ask whether familiar tingling occurs in the ring and little fingers."
+    ],
+    "positive": "Reproduction of familiar ulnar-distribution paresthesia.",
+    "meaning": "May support cubital tunnel syndrome when consistent with history and neurological examination.",
+    "caution": "Stop promptly if symptoms become painful or persist after release; do not compress forcefully."
+  },
+  "Ulnar Nerve Tenderness to Palpation": {
+    "purpose": "Assesses local tenderness and symptom reproduction along the ulnar nerve at the elbow.",
+    "patient": "Seated with elbow slightly flexed and forearm supported.",
+    "therapist": "Identify the ulnar nerve behind the medial epicondyle and palpate gently.",
+    "steps": [
+      "Explain the palpation and obtain consent.",
+      "Locate the ulnar nerve in the groove posterior to the medial epicondyle.",
+      "Apply light pressure and trace only a short segment if tolerated.",
+      "Ask whether this reproduces familiar symptoms into the forearm or hand."
+    ],
+    "positive": "Focal tenderness or reproduction of familiar ulnar-distribution symptoms.",
+    "meaning": "Nonspecific finding; combine with sensory, motor, reflex and provocation testing.",
+    "caution": "Avoid sustained or forceful pressure directly over the nerve."
+  },
+  "Elbow Flexion Test without Pressure": {
+    "purpose": "Screens for ulnar nerve symptoms provoked by sustained elbow flexion.",
+    "patient": "Seated with shoulder relaxed and forearm in a comfortable position.",
+    "therapist": "Demonstrate and observe the patient; no direct nerve pressure is applied.",
+    "steps": [
+      "Ask the patient to flex the elbow fully or to the maximum comfortable range.",
+      "Keep the wrist neutral and avoid adding pressure over the cubital tunnel.",
+      "Maintain the position for the clinic's standardized observation period, stopping if symptoms occur.",
+      "Ask about tingling/numbness in the ring and little fingers and note time to onset."
+    ],
+    "positive": "Reproduction of familiar ulnar-distribution paresthesia during sustained flexion.",
+    "meaning": "May indicate ulnar nerve irritation at the elbow; interpret alongside neurological findings.",
+    "caution": "Stop if symptoms are severe or persist after the elbow is straightened."
+  },
+  "Palpable Ulnar Nerve Thickening": {
+    "purpose": "Assesses possible enlargement or abnormal contour of the ulnar nerve around the cubital tunnel.",
+    "patient": "Seated with elbow flexed comfortably and forearm supported.",
+    "therapist": "Use light palpation over the ulnar nerve; compare with the opposite elbow.",
+    "steps": [
+      "Explain the examination and obtain consent.",
+      "Locate the ulnar nerve behind the medial epicondyle.",
+      "Gently palpate for contour, mobility, tenderness or thickening without compressing it repeatedly.",
+      "Compare sides and correlate with sensory/motor symptoms."
+    ],
+    "positive": "Apparent focal enlargement or abnormal nerve contour compared with the opposite side.",
+    "meaning": "Palpation is subjective; ultrasound or specialist assessment may be needed to evaluate nerve enlargement.",
+    "caution": "Do not pinch, roll forcefully or repeatedly compress the nerve."
+  },
+  "Scratch Collapse Test at the Cubital Tunnel": {
+    "purpose": "A described bedside maneuver intended to identify focal nerve irritation; evidence and reproducibility are debated.",
+    "patient": "Seated with arms positioned symmetrically and shoulders relaxed.",
+    "therapist": "Stand in front and perform only if trained in the standardized technique.",
+    "steps": [
+      "Establish a baseline resisted shoulder external-rotation position with the patient's elbows near the sides.",
+      "Apply a brief, light scratch/touch stimulus over the cubital tunnel region.",
+      "Immediately re-test the same resisted external-rotation effort.",
+      "Repeat cautiously and compare with a control area and opposite side."
+    ],
+    "positive": "A brief, reproducible loss of resistance immediately after stimulation at the symptomatic site.",
+    "meaning": "The test has limitations and variable reliability; it should not be used alone to diagnose ulnar neuropathy or determine surgery.",
+    "caution": "Do not scratch broken or irritated skin. Explain the maneuver and avoid forceful resistance."
+  },
+  "Cozen Test": {
+    "purpose": "Provokes lateral elbow pain associated with common extensor tendinopathy (lateral epicondylalgia).",
+    "patient": "Seated with elbow flexed about 90°, forearm pronated and wrist slightly extended.",
+    "therapist": "Stand in front and stabilize the elbow/lateral epicondyle while resisting wrist extension.",
+    "steps": [
+      "Ask the patient to make a fist with forearm pronated.",
+      "Stabilize the elbow near the lateral epicondyle.",
+      "Ask the patient to extend the wrist (and radially deviate slightly) against gentle resistance.",
+      "Ask whether familiar pain is reproduced at the lateral epicondyle."
+    ],
+    "positive": "Reproduction of familiar localized lateral epicondyle pain during resisted wrist extension.",
+    "meaning": "Supports lateral elbow tendinopathy when consistent with history; not specific to one tendon structure.",
+    "caution": "Use graded resistance and stop if pain is severe."
+  },
+  "Mill Test": {
+    "purpose": "Stretches the common wrist extensor origin to assess lateral elbow pain.",
+    "patient": "Seated or standing with shoulder relaxed.",
+    "therapist": "Stand beside the patient and support the arm while controlling elbow, forearm and wrist.",
+    "steps": [
+      "Position the forearm pronated and wrist flexed.",
+      "Gradually extend the elbow while maintaining the wrist/finger flexion stretch, within tolerance.",
+      "Avoid sudden movement and ask where the stretch or pain is felt.",
+      "Compare sides and record whether familiar lateral epicondyle pain is reproduced."
+    ],
+    "positive": "Familiar pain at the lateral epicondyle during the combined stretch.",
+    "meaning": "May support lateral elbow tendinopathy; local pain must be differentiated from neural or joint sources.",
+    "caution": "Do not force the elbow into extension or wrist flexion when highly irritable."
+  },
+  "Maudsley Test": {
+    "purpose": "Assesses lateral elbow pain during resisted middle-finger extension; may load the extensor digitorum and adjacent structures.",
+    "patient": "Seated with elbow extended or slightly flexed, forearm pronated and wrist neutral.",
+    "therapist": "Stand in front and stabilize the forearm while applying resistance to the middle finger.",
+    "steps": [
+      "Position the forearm pronated and wrist neutral.",
+      "Ask the patient to extend the middle finger at the MCP joint.",
+      "Apply gentle downward resistance to the middle finger while the patient maintains extension.",
+      "Ask whether familiar lateral elbow pain is reproduced."
+    ],
+    "positive": "Reproduction of familiar pain around the lateral epicondyle.",
+    "meaning": "May support lateral elbow tendinopathy but can also load radial nerve-related structures; interpret with other findings.",
+    "caution": "Use light resistance and avoid if acute finger or elbow injury is present."
+  },
+  "Elbow Extension Test": {
+    "purpose": "Screens elbow extension range in the context of acute elbow injury and possible fracture risk.",
+    "patient": "Seated or standing with both arms visible and shoulders relaxed.",
+    "therapist": "Observe and, if necessary, guide the movement without forcing the elbow.",
+    "steps": [
+      "Ask the patient to fully straighten both elbows actively.",
+      "Compare extension range and ability to reach full extension.",
+      "If active extension is limited, assess pain, swelling and mechanism of injury; do not force passive extension.",
+      "In acute trauma, use the result as part of a validated fracture decision pathway and clinical assessment."
+    ],
+    "positive": "Inability to fully extend the injured elbow compared with the other side.",
+    "meaning": "After acute trauma, inability to fully extend increases concern for fracture and warrants appropriate medical assessment; ability to extend does not exclude all fractures.",
+    "caution": "Do not force extension. Consider neurovascular status and urgent referral for deformity, severe pain or suspected fracture."
+  },
+  "Posterolateral Rotatory Drawer Test": {
+    "purpose": "Assesses posterolateral rotatory instability of the elbow, often related to lateral ulnar collateral ligament insufficiency.",
+    "patient": "Supine, shoulder flexed overhead or positioned to relax the arm, forearm supinated and elbow slightly flexed.",
+    "therapist": "Stand beside the patient and stabilize the humerus while controlling the proximal forearm.",
+    "steps": [
+      "Explain the test and support the limb throughout.",
+      "With forearm supinated, apply a controlled posterolateral rotatory force to the proximal forearm while gradually flexing the elbow.",
+      "Observe for abnormal lateral pivoting, apprehension or a palpable shift; do not force the joint.",
+      "Compare with the opposite side only if safe and document symptoms."
+    ],
+    "positive": "Apprehension, visible/palpable subluxation or a clunk consistent with posterolateral rotatory instability.",
+    "meaning": "Suggests elbow instability and requires specialist assessment; technique is advanced and examiner-dependent.",
+    "caution": "Perform only with appropriate clinical training. Avoid after acute fracture/dislocation or severe pain."
+  }
+};
+for (const t of tests) { if (t.region === "Elbow" && elbowProtocols[t.name]) Object.assign(t, elbowProtocols[t.name], {catalogOnly:false}); }
+
 const regions = ["All", ...Array.from(new Set(tests.map(t=>t.region)))];
 
 type PositionGuide = {label:string;status:string;patient:string;therapist:string;steps:string[]};
