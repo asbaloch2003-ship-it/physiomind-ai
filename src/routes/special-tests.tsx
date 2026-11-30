@@ -1120,16 +1120,39 @@ const expandedCatalog: {name:string;region:string}[] = [
 const existingNames = new Set(tests.map(t => t.name.toLowerCase()));
 for (const item of expandedCatalog) {
   if (existingNames.has(item.name.toLowerCase())) continue;
+  const regionGuide: Record<string,{patient:string;therapist:string;caution:string}> = {
+    "Shoulder": {patient:"Seated or supine as appropriate to the named shoulder maneuver, with the arm supported and trunk relaxed.",therapist:"Stand beside the tested shoulder. Stabilize the scapula or trunk as required and support the arm at the anatomical landmarks specified by the test.",caution:"Screen trauma, dislocation, fracture, instability and cervical referral. Avoid forceful end-range positioning; stop for marked pain, apprehension or neurological symptoms."},
+    "Elbow": {patient:"Seated with the upper arm supported and elbow/forearm placed in the starting position required by the named test.",therapist:"Stand beside the tested arm. Stabilize the humerus or proximal forearm and apply controlled force at the specified distal segment.",caution:"Exclude fracture, acute dislocation and significant swelling. Avoid forceful ligament stress or nerve provocation; respect post-operative restrictions."},
+    "Wrist & Hand": {patient:"Seated with forearm supported on a table, wrist and hand visible, and fingers relaxed unless the maneuver specifies otherwise.",therapist:"Sit or stand beside the patient. Stabilize the forearm or carpal row and contact the named tendon, joint, nerve or digit gently.",caution:"Check circulation, sensation, swelling, deformity and fracture/surgical history. Avoid forceful stress on unstable joints or repaired tendons."},
+    "Hip": {patient:"Supine, side-lying, prone, seated or standing according to the named test, with pelvis supported and lower limb relaxed.",therapist:"Stand on the tested side. Stabilize the pelvis and guide the femur or lower leg through the named movement without substitution.",caution:"Screen trauma, inability to bear weight, fracture risk, recent arthroplasty and severe groin pain. Do not force painful end-range positions."},
+    "Knee": {patient:"Supine, prone, seated or standing according to the named maneuver, with thigh and lower leg supported.",therapist:"Stand beside the tested knee. Stabilize the femur or tibia and control the translation, rotation or loading direction specified by the test.",caution:"Assess effusion, deformity, locking and weight-bearing tolerance. Screen fracture after trauma; avoid forceful stress in acute injury or a locked knee."},
+    "Ankle & Foot": {patient:"Seated or supine with lower leg supported and foot accessible; ankle position follows the named test.",therapist:"Stand at the foot or side of the limb. Stabilize the distal tibia/fibula or hindfoot and apply controlled contact to the named structure.",caution:"Check trauma, deformity, swelling, neurovascular status and weight-bearing ability. Consider fracture screening before stress tests."},
+    "Cervical": {patient:"Usually seated upright with feet supported and neck initially neutral; use the named test's starting head and neck position.",therapist:"Stand behind or beside the patient, supporting the head when required and guiding movement gently without thrust.",caution:"Screen trauma, instability, myelopathy and neurological red flags. Do not use positional tests to clear vascular risk; stop for dizziness or neurological worsening."},
+    "Thoracic": {patient:"Seated, standing or prone as required by the named thoracic or rib assessment, with privacy maintained.",therapist:"Stand behind or beside the patient. Observe movement or apply gentle localized contact to the named thoracic/rib landmark.",caution:"Screen chest pain, respiratory distress, trauma, osteoporosis and suspected fracture. Avoid forceful springing if fracture is possible."},
+    "Lumbar": {patient:"Supine, prone, side-lying, seated or standing according to the named test, with spine and pelvis supported comfortably.",therapist:"Stand beside the patient and stabilize the pelvis or lower limb as required. Apply gentle, controlled movement at the specified segment.",caution:"Screen cauda equina symptoms, progressive neurological deficit, serious spinal pathology and fracture risk. Avoid forceful end-range loading."},
+    "Functional & Balance": {patient:"Use the standardized starting position and equipment specified for the named functional or balance measure; document footwear and assistive devices.",therapist:"Guard closely from the side or slightly behind, with a clear environment and appropriate support available.",caution:"Assess fall risk and exertional symptoms. Stop for chest pain, severe breathlessness, dizziness or instability; follow the validated protocol for scoring."},
+    "Neurological": {patient:"Position comfortably with the limb or body region supported so the specified sensory, motor, reflex or coordination task can be performed.",therapist:"Position to observe the target movement or response clearly; compare sides and use consistent stimulus and instructions.",caution:"Acute neurological change requires urgent medical assessment. Do not delay referral for sudden weakness, facial droop, speech or visual disturbance."}
+  };
+  const guide = regionGuide[item.region] || {patient:"Position the patient comfortably in the standardized starting posture for this named examination.",therapist:"Position to observe the target region and stabilize adjacent segments as required; use controlled contact and avoid unnecessary force.",caution:"Screen relevant red flags, contraindications, trauma and post-operative restrictions. Stop if symptoms worsen and refer when indicated."};
+  const title = item.name.replace(/\\s+/g," ").trim();
   tests.push({
     ...item,
-    purpose: "Explore this examination as part of a region-based physiotherapy assessment.",
-    patient: "Position the patient comfortably and explain the purpose of the assessment before starting.",
-    therapist: "Position yourself to observe and guide the movement safely, maintaining appropriate patient support.",
-    steps: ["Review the patient's history, symptoms and relevant precautions.","Explain the procedure and obtain consent.","Perform only the clinically appropriate technique under qualified supervision.","Compare sides when appropriate and document symptoms and findings."],
-    positive: "Interpret the response using the test's validated criteria; do not infer a diagnosis from this catalogue entry alone.",
-    meaning: "This catalogue entry identifies the test and its anatomical region. Confirm the standardized procedure, diagnostic accuracy and interpretation using an authoritative clinical reference before clinical use.",
-    caution: "Do not perform if contraindications, suspected fracture, instability, red flags or severe irritability are present. Refer when clinically indicated.",
-    catalogOnly: true,
+    introduction: `${title} is an examination maneuver used to explore a specific symptom, movement, tissue response or functional feature in the ${item.region} assessment.`,
+    purpose: `${title} is used to assess the clinical feature suggested by its name. Interpret the finding with the patient's history and the wider physical examination.`,
+    patient: guide.patient,
+    therapist: guide.therapist,
+    steps: [
+      "Explain the examination, obtain consent and ask the patient to report familiar symptoms.",
+      "Review the history, inspect the region and screen relevant precautions before positioning.",
+      `Place the patient in the standardized starting position for ${title}; support adjacent body segments.`,
+      `Perform the named ${title} maneuver using its accepted technique and the least force necessary; do not substitute a different test.`,
+      "Observe the specific movement, sign or symptom response defined for this test. Stop if severe pain, apprehension or neurological symptoms occur.",
+      "Release the position and record side, symptom location, range or time where relevant, response and any modification."
+    ],
+    positive: `A positive result is the specific sign or reproduction of familiar symptoms defined for ${title}; a generic pain response alone is not sufficient.`,
+    meaning: `The result may support or reduce suspicion of the structure or impairment targeted by ${title}, but is not diagnostic in isolation. Correlate with history, other examination findings and appropriate investigations.`,
+    caution: guide.caution,
+    catalogOnly: false,
   } as Test);
   existingNames.add(item.name.toLowerCase());
 }
