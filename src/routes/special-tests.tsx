@@ -2660,13 +2660,17 @@ const regionClinicalGuidance: Record<string,string> = {
 function Page() {
   const [region,setRegion]=useState("All");
   const [opened,setOpened]=useState<string|null>(null);
+  const [searchQuery,setSearchQuery]=useState("");
   const [muscleRegion,setMuscleRegion]=useState("All");
   const [openedMuscle,setOpenedMuscle]=useState<string|null>(null);
-  const list=tests.filter(t=>region==="All"||t.region===region);
+  const normalizedQuery=searchQuery.trim().toLowerCase();
+  const list=tests.filter(t=>(region==="All"||t.region===region)&&(!normalizedQuery||[t.name,t.region,t.introduction||"",t.purpose].some(value=>value.toLowerCase().includes(normalizedQuery))));
   return <>
     <PageHeader eyebrow="Clinical skills library" title="Physiotherapy Special Tests" desc="Explore physiotherapy-specific orthopaedic and neurodynamic special tests with positioning, procedure, findings and safety precautions." />
     <Container>
       <h2 className="mb-4 text-xl font-bold">Physiotherapy special-test guides</h2>
+      <label className="mb-3 block"><span className="mb-2 block text-sm font-medium">Search tests by name or keyword</span><input type="search" value={searchQuery} onChange={e=>{setSearchQuery(e.target.value);setOpened(null)}} placeholder="e.g. Cozen, Phalen, shoulder, median nerve..." className="w-full rounded-lg border bg-background px-4 py-3 text-sm" /></label>
+      <p className="mb-4 text-sm text-muted-foreground">Showing {list.length} test guides{normalizedQuery?` matching “${searchQuery.trim()}”`:""}.</p>
       <div className="mb-7 flex flex-wrap gap-2">{regions.map(x=><button key={x} type="button" onClick={()=>{setRegion(x);setOpened(null)}} className={`rounded-full px-4 py-2 text-sm font-medium ${region===x?"bg-primary text-primary-foreground":"bg-secondary text-secondary-foreground hover:bg-primary-soft"}`}>{x}</button>)}</div>
       <div className="grid gap-4 md:grid-cols-2">{list.map(t=><Card key={t.name} className="!rounded-xl">
         <div className="flex items-start justify-between gap-3"><div><h2 className="text-lg font-bold">{t.name}</h2><p className="mt-1 text-sm text-muted-foreground">{t.introduction || t.purpose}</p></div><Tag>{t.region}</Tag></div>
