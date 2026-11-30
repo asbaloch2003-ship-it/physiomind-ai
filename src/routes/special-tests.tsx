@@ -2664,7 +2664,8 @@ function Page() {
   const [muscleRegion,setMuscleRegion]=useState("All");
   const [openedMuscle,setOpenedMuscle]=useState<string|null>(null);
   const normalizedQuery=searchQuery.trim().toLowerCase();
-  const list=tests.filter(t=>(region==="All"||t.region===region)&&(!normalizedQuery||[t.name,t.region,t.introduction||"",t.purpose].some(value=>value.toLowerCase().includes(normalizedQuery))));
+  const uniqueTests=Array.from(new Map(tests.map(t=>[`${t.region}::${t.name}`,t])).values());
+  const list=uniqueTests.filter(t=>(region==="All"||t.region===region)&&(!normalizedQuery||[t.name,t.region,t.introduction||"",t.purpose].some(value=>value.toLowerCase().includes(normalizedQuery))));
   return <>
     <PageHeader eyebrow="Clinical skills library" title="Physiotherapy Special Tests" desc="Explore physiotherapy-specific orthopaedic and neurodynamic special tests with positioning, procedure, findings and safety precautions." />
     <Container>
