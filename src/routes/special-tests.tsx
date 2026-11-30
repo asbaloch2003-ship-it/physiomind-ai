@@ -7,7 +7,7 @@ export const Route = createFileRoute("/special-tests")({
   component: Page,
 });
 
-type Test = {name:string;region:string;purpose:string;patient:string;therapist:string;steps:string[];positive:string;meaning:string;caution:string;catalogOnly?:boolean};
+type Test = {name:string;region:string;purpose:string;patient:string;therapist:string;steps:string[];positive:string;meaning:string;caution:string;catalogOnly?:boolean;references?:string[]};
 const tests:Test[] = [
   {name:"Anterior Drawer Test (Ankle)",region:"Ankle & Foot",purpose:"Assess anterior talofibular ligament (ATFL) laxity following a lateral ankle injury.",patient:"Supine or sitting with knee flexed and ankle relaxed in slight plantarflexion.",therapist:"Stabilize the distal tibia/fibula with one hand and grasp the posterior calcaneus with the other.",steps:["Screen for fracture risk and obtain consent.","Stabilize the lower leg while gently translating the talus/calcaneus anteriorly.","Compare movement, symptoms and end-feel with the opposite ankle."],positive:"Excessive anterior translation or a softer endpoint relative to the other side.",meaning:"May support lateral ankle ligament injury in combination with the history and examination.",caution:"Avoid with suspected fracture, severe acute swelling or marked pain."},
   {name:"Talar Tilt Test (Inversion)",region:"Ankle & Foot",purpose:"Assess lateral ankle ligament laxity, especially the calcaneofibular ligament.",patient:"Sitting or supine with lower leg supported and ankle relaxed.",therapist:"Stabilize distal tibia and fibula while holding the calcaneus.",steps:["Screen for fracture or severe acute injury.","Apply gentle inversion stress through the hindfoot while stabilizing the lower leg.","Compare tilt, pain and end-feel with the other side."],positive:"Greater inversion laxity or a soft endpoint compared with the other ankle.",meaning:"Can support lateral ligament injury; technique and ankle position influence which structures are stressed.",caution:"Avoid forceful inversion in an acutely injured or unstable ankle."},
@@ -959,6 +959,487 @@ for (const item of expandedCatalog) {
   existingNames.add(item.name.toLowerCase());
 }
 
+
+// Shoulder protocols are expanded with supervised, step-by-step educational guidance.
+const shoulderProtocols: Record<string, Partial<Test>> = {
+  "Drop Arm Test": {
+    "purpose": "Screens for substantial rotator-cuff dysfunction, especially a large supraspinatus tear; pain inhibition and deltoid or nerve dysfunction can also affect performance.",
+    "patient": "Seated or standing, with the arm relaxed. Explain that you will support the arm and ask the patient to lower it slowly.",
+    "therapist": "Stand beside the tested arm and support the wrist or forearm and elbow while positioning the shoulder in approximately 90° abduction in the scapular plane.",
+    "steps": [
+      "Check active and passive shoulder movement first; do not force a painful shoulder.",
+      "Passively raise the arm to about 90° abduction in the scapular plane, supporting the limb.",
+      "Ask the patient to slowly lower the arm toward the side under control.",
+      "Observe for inability to hold the position, sudden dropping, marked weakness or pain; compare sides if appropriate."
+    ],
+    "positive": "The arm drops suddenly or cannot be lowered smoothly/controlled, or the patient cannot maintain the position.",
+    "meaning": "May indicate a significant rotator-cuff tear or marked weakness, but pain, neurologic impairment and other causes must be considered.",
+    "caution": "Do not perform forcefully after acute trauma, suspected fracture/dislocation or severe pain. A negative result does not exclude a tear."
+  },
+  "External Rotation Lag Sign": {
+    "purpose": "Assesses the ability to maintain passive shoulder external rotation, mainly reflecting infraspinatus/posterosuperior cuff function.",
+    "patient": "Seated or standing, elbow flexed to 90° and upper arm close to the trunk; modify position if pain or stiffness limits it.",
+    "therapist": "Stand behind or beside the patient, support the elbow and hold the wrist/forearm without twisting it.",
+    "steps": [
+      "Flex the elbow to 90° and position the shoulder near the side, with a small amount of abduction if needed.",
+      "Passively externally rotate the shoulder to near its available end range, stopping before pain or excessive resistance.",
+      "Ask the patient to hold that position as you gently reduce support at the wrist.",
+      "Observe whether the forearm drifts back toward internal rotation; compare with the other side."
+    ],
+    "positive": "A reproducible lag into internal rotation when the patient is asked to maintain the position.",
+    "meaning": "Suggests weakness or dysfunction of the external-rotator cuff, particularly infraspinatus; interpret alongside strength, pain and range of motion.",
+    "caution": "Avoid forcing end-range external rotation in a painful, unstable or recently injured shoulder."
+  },
+  "Empty Can Test (Jobe's Test)": {
+    "purpose": "Assesses supraspinatus-related pain and strength; it may also provoke subacromial shoulder pain.",
+    "patient": "Seated or standing with the arm elevated about 90° in the scapular plane (roughly 30° forward of the frontal plane), elbow extended and thumb pointing down.",
+    "therapist": "Stand in front or to the side and apply gradual downward resistance at the distal forearm or wrist while stabilizing as needed.",
+    "steps": [
+      "Position the arm at approximately 90° elevation in the scapular plane.",
+      "Internally rotate so the thumb points down, if tolerated.",
+      "Ask the patient to hold the position while you apply gentle downward resistance.",
+      "Record pain location and strength compared with the opposite side; do not use maximal force."
+    ],
+    "positive": "Pain and/or weakness during resisted elevation. Pain and weakness should be documented separately.",
+    "meaning": "May support supraspinatus or subacromial-related pathology; this test alone cannot confirm a tendon tear.",
+    "caution": "Use the Full Can position if the empty-can position is painful or poorly tolerated. Avoid strong resistance in acute injury."
+  },
+  "Full Can Test": {
+    "purpose": "Assesses resisted shoulder elevation and supraspinatus function in a more externally rotated position than the Empty Can test.",
+    "patient": "Seated or standing, arm elevated approximately 90° in the scapular plane, elbow straight and thumb pointing upward.",
+    "therapist": "Stand in front or beside the patient and apply gradual downward resistance at the distal forearm.",
+    "steps": [
+      "Position the arm at approximately 90° in the scapular plane with the thumb up.",
+      "Ask the patient to maintain the position.",
+      "Apply gentle downward resistance and compare strength and symptoms with the other side.",
+      "Record pain and weakness separately."
+    ],
+    "positive": "Reproduction of familiar shoulder pain and/or reduced ability to resist compared with the opposite side.",
+    "meaning": "May indicate supraspinatus-related pain or weakness; interpret with the full shoulder examination.",
+    "caution": "Do not force elevation or resistance if there is acute trauma, severe pain or suspected fracture/dislocation."
+  },
+  "Gerber Lift-Off Test": {
+    "purpose": "Assesses subscapularis function through resisted shoulder internal rotation.",
+    "patient": "Standing or seated, place the back of the hand on the mid-lumbar region if the patient can reach that position comfortably.",
+    "therapist": "Stand behind or beside the patient and observe the elbow and hand; provide light resistance at the hand only if active lift-off is possible.",
+    "steps": [
+      "Ask the patient to place the dorsum of the hand against the lower back.",
+      "Ask them to lift the hand away from the back without extending the trunk or moving the elbow excessively.",
+      "If the patient can lift, apply gentle resistance toward the back and ask them to maintain the lift.",
+      "Compare range, strength and substitution with the opposite side."
+    ],
+    "positive": "Inability to lift the hand away from the back or marked weakness/pain compared with the other side.",
+    "meaning": "May indicate subscapularis dysfunction, but restricted internal rotation or pain can prevent the starting position.",
+    "caution": "Do not force the hand behind the back. If range is limited, consider the Belly Press or Bear Hug alternative."
+  },
+  "Lift-Off Test": {
+    "purpose": "Evaluates subscapularis function; often used as another name for the Gerber lift-off maneuver.",
+    "patient": "Standing or seated with the back of the hand resting on the lower back, only if comfortable.",
+    "therapist": "Observe from behind or the side; support the elbow if needed to avoid excessive shoulder extension.",
+    "steps": [
+      "Position the hand on the lower back without forcing internal rotation.",
+      "Ask the patient to lift the hand away from the back.",
+      "If able, apply gentle resistance toward the back while the patient maintains the lift.",
+      "Note pain, weakness and compensatory trunk movement."
+    ],
+    "positive": "Unable to lift the hand or maintain it against light resistance.",
+    "meaning": "May suggest subscapularis weakness or tear; restricted range and pain can produce a false-positive result.",
+    "caution": "Avoid forcing the shoulder into internal rotation or extension. Use a modified subscapularis test if the position is not tolerated."
+  },
+  "Belly Press Test": {
+    "purpose": "Assesses subscapularis function when the patient cannot comfortably perform the lift-off position.",
+    "patient": "Seated or standing with palm of the tested hand placed flat against the abdomen and wrist kept straight.",
+    "therapist": "Stand in front or beside the patient and observe elbow position and wrist posture.",
+    "steps": [
+      "Ask the patient to press the palm into the abdomen.",
+      "Ask them to keep the elbow forward and in front of the trunk while maintaining pressure.",
+      "If appropriate, gently resist the press or monitor whether the elbow moves backward.",
+      "Compare with the opposite side and note wrist flexion or shoulder extension compensation."
+    ],
+    "positive": "The elbow drifts backward, the wrist flexes, or the patient cannot maintain pressure without compensation.",
+    "meaning": "May indicate subscapularis weakness or dysfunction; pain and limited motion can influence performance.",
+    "caution": "Use gentle resistance only. Stop if pain is sharp or instability is suspected."
+  },
+  "Belly-Off Sign": {
+    "purpose": "Assesses the ability to maintain internal rotation when the hand is moved away from the abdomen; used for subscapularis dysfunction.",
+    "patient": "Seated or standing, palm placed against the abdomen with elbow flexed.",
+    "therapist": "Stand in front, supporting the wrist/hand and observing the elbow and trunk.",
+    "steps": [
+      "Ask the patient to press the palm against the abdomen while keeping the wrist straight and elbow forward.",
+      "Passively move the hand a short distance away from the abdomen while maintaining the elbow position.",
+      "Ask the patient to hold the hand in that position as support is reduced.",
+      "Observe for wrist flexion, elbow drop or inability to maintain the position."
+    ],
+    "positive": "Inability to maintain the hand away from the abdomen without wrist flexion or elbow displacement.",
+    "meaning": "May indicate subscapularis weakness; interpret with other cuff tests.",
+    "caution": "Do not pull the arm away from the trunk or force internal rotation."
+  },
+  "Hornblower's Sign": {
+    "purpose": "Assesses teres minor/posterior rotator-cuff function, particularly external rotation strength in an abducted position.",
+    "patient": "Seated or standing; shoulder supported at approximately 90° abduction in the scapular plane and elbow flexed to 90°, if tolerated.",
+    "therapist": "Stand beside the tested arm, support the elbow and observe the forearm.",
+    "steps": [
+      "Position the shoulder at about 90° abduction and elbow at 90° flexion.",
+      "Ask the patient to externally rotate the shoulder so the forearm moves upward/backward.",
+      "If needed, gently position the forearm in external rotation and ask the patient to hold it.",
+      "Compare active movement and strength with the other side."
+    ],
+    "positive": "Inability to externally rotate or maintain the position, with the forearm falling toward internal rotation.",
+    "meaning": "May suggest teres minor or posterosuperior cuff dysfunction; pain and restricted motion can affect the result.",
+    "caution": "Do not force abduction or external rotation in acute injury, instability or marked pain."
+  },
+  "Neer Test": {
+    "purpose": "Provokes symptoms associated with subacromial shoulder pain; it is not specific for a single structure.",
+    "patient": "Seated or standing with the arm relaxed.",
+    "therapist": "Stand beside the patient, stabilize the scapula with one hand and support the arm with the other.",
+    "steps": [
+      "Explain the maneuver and ask the patient to report the location of familiar pain.",
+      "Passively internally rotate the shoulder so the thumb points down, if tolerated.",
+      "With the scapula stabilized, slowly elevate the arm forward toward end-range flexion.",
+      "Stop at symptom onset or firm resistance; compare with the other side if appropriate."
+    ],
+    "positive": "Reproduction of the patient's familiar anterolateral shoulder pain during elevation.",
+    "meaning": "Supports a subacromial pain presentation when consistent with history and other findings; does not identify a specific tendon lesion.",
+    "caution": "Avoid forcing end range. Do not perform with suspected fracture/dislocation or severe acute pain."
+  },
+  "Hawkins-Kennedy Test": {
+    "purpose": "Provokes subacromial shoulder pain by placing the shoulder in flexion and internal rotation.",
+    "patient": "Seated or standing, arm relaxed.",
+    "therapist": "Stand beside the patient and support the elbow and wrist/forearm.",
+    "steps": [
+      "Flex the shoulder to approximately 90° and flex the elbow to 90°.",
+      "Stabilize the elbow/upper arm and gently internally rotate the shoulder by guiding the forearm downward.",
+      "Stop when familiar pain occurs or resistance is reached.",
+      "Compare symptoms with the other side and record the pain location."
+    ],
+    "positive": "Reproduction of familiar shoulder pain during internal rotation.",
+    "meaning": "May support subacromial pain but has limited specificity; interpret with the history and other examination findings.",
+    "caution": "Use gentle range only. Avoid if acute trauma, dislocation or severe irritability is suspected."
+  },
+  "Painful Arc Test": {
+    "purpose": "Assesses whether active shoulder elevation reproduces a painful arc, commonly associated with subacromial or glenohumeral conditions.",
+    "patient": "Standing or seated with arms by the sides.",
+    "therapist": "Stand where both shoulders and scapulae can be observed; do not apply resistance initially.",
+    "steps": [
+      "Ask the patient to slowly raise the arm out to the side in the scapular plane.",
+      "Ask them to continue overhead and then lower slowly.",
+      "Ask the patient to identify the angle or portion of movement where pain begins and ends.",
+      "Repeat once if needed and compare sides."
+    ],
+    "positive": "Pain during a particular portion of elevation, classically around 60°–120° for a subacromial pattern; pain at other ranges may suggest other sources.",
+    "meaning": "A painful arc can support a shoulder pain hypothesis but is not diagnostic alone.",
+    "caution": "Stop if pain is severe, movement is unsafe or there are red flags."
+  },
+  "Resisted External Rotation Test": {
+    "purpose": "Assesses external-rotator strength and pain, mainly infraspinatus and teres minor.",
+    "patient": "Seated or standing with elbows flexed to 90° and upper arms close to the sides; place a small towel between elbow and trunk if helpful.",
+    "therapist": "Stand in front and apply resistance at the distal forearms while stabilizing the elbows.",
+    "steps": [
+      "Ask the patient to rotate both forearms outward while keeping elbows tucked to the sides.",
+      "Apply gradual inward resistance to the forearms.",
+      "Compare force, pain and control between sides.",
+      "If needed, test one side at a time and document the position used."
+    ],
+    "positive": "Pain and/or weakness compared with the other side.",
+    "meaning": "May indicate external-rotator cuff dysfunction; weakness can also arise from pain inhibition or neurologic causes.",
+    "caution": "Avoid strong resistance in acute injury or severe pain."
+  },
+  "Anterior Apprehension Test": {
+    "purpose": "Assesses symptoms of anterior glenohumeral instability, not simply pain.",
+    "patient": "Supine, shoulder abducted approximately 90° and elbow flexed 90°; begin with the arm supported.",
+    "therapist": "Stand beside the tested shoulder, support the elbow and wrist, and control the humeral head without abrupt force.",
+    "steps": [
+      "Explain that the patient should report any sense that the shoulder may slip out; stop immediately if apprehension occurs.",
+      "Gradually externally rotate the shoulder while maintaining abduction.",
+      "If tolerated, add only a gentle anterior translation of the humeral head.",
+      "Do not push through apprehension; record the exact symptom."
+    ],
+    "positive": "A clear sense of impending dislocation or instability, rather than pain alone.",
+    "meaning": "Supports anterior shoulder instability when consistent with history; pain without apprehension is not a classic positive response.",
+    "caution": "Avoid or modify after recent dislocation, acute trauma, marked laxity or when instability is already obvious. Never force end range."
+  },
+  "Relocation Test": {
+    "purpose": "Assesses whether posteriorly directed support reduces apprehension during the anterior apprehension position.",
+    "patient": "Remain supine in the position used for the apprehension test, with shoulder abducted and externally rotated only to the tolerated point.",
+    "therapist": "Support the arm and apply a gentle posteriorly directed force to the anterior humeral head.",
+    "steps": [
+      "First establish whether the apprehension position reproduces the patient's instability sensation.",
+      "Maintain the arm position without increasing external rotation.",
+      "Apply gentle posterior support to the humeral head.",
+      "Ask whether the sense of impending dislocation decreases; release support cautiously."
+    ],
+    "positive": "Reduction of the patient's apprehension/instability sensation with posterior support.",
+    "meaning": "Supports anterior instability when the original apprehension response is relieved; pain change alone is less specific.",
+    "caution": "Do not perform if recent dislocation, fracture or severe acute symptoms make the position unsafe."
+  },
+  "Release Test (Surprise Test)": {
+    "purpose": "Assesses anterior shoulder instability by observing recurrence of apprehension when posterior support is removed; higher risk than many routine tests.",
+    "patient": "Supine, shoulder positioned as for apprehension/relocation only if this is safe and clearly indicated.",
+    "therapist": "Support the arm continuously; maintain a hand near the humeral head and avoid sudden uncontrolled movement.",
+    "steps": [
+      "Only consider after a positive apprehension response and relocation relief, and only with appropriate training and consent.",
+      "Maintain the tolerated test position and gentle posterior support.",
+      "Gradually reduce posterior support in a controlled manner; do not suddenly jerk or release the arm.",
+      "Stop immediately if apprehension returns and safely support the arm."
+    ],
+    "positive": "Return of the patient's familiar sense of impending dislocation as posterior support is reduced.",
+    "meaning": "May support anterior instability but should be interpreted cautiously due to symptom provocation and risk.",
+    "caution": "Not a routine self-test. Avoid after recent dislocation, acute trauma, suspected fracture or severe instability; do not perform abruptly."
+  },
+  "Anterior Drawer Test of the Shoulder": {
+    "purpose": "Assesses anterior glenohumeral translation/laxity compared with the opposite shoulder.",
+    "patient": "Supine and relaxed, shoulder supported in a comfortable position, commonly around 20°–30° abduction and slight forward flexion.",
+    "therapist": "Stand beside the shoulder; stabilize the scapula and grasp the proximal humerus securely.",
+    "steps": [
+      "Explain the test and ensure the shoulder is relaxed.",
+      "Stabilize the scapula to limit trunk movement.",
+      "Apply a controlled anterior translation to the humeral head, without levering through the arm.",
+      "Compare translation, endpoint and symptoms with the opposite shoulder."
+    ],
+    "positive": "Excessive anterior translation or a soft endpoint relative to the other side, especially with symptomatic instability.",
+    "meaning": "Indicates laxity/translation, which must be correlated with symptoms; laxity alone does not equal clinical instability.",
+    "caution": "Avoid forceful translation after acute trauma, recent dislocation or suspected fracture."
+  },
+  "O'Brien Active Compression Test": {
+    "purpose": "May help assess superior labral/biceps-anchor or acromioclavicular-region pain; interpretation depends on pain location and symptom change.",
+    "patient": "Standing with arm flexed to 90°, slightly adducted across the body, elbow straight; first thumb down, then palm up.",
+    "therapist": "Stand in front and apply gradual downward resistance at the distal forearm in each position.",
+    "steps": [
+      "Position the arm at 90° forward flexion and approximately 10°–15° horizontal adduction.",
+      "With the thumb pointing down, ask the patient to resist gentle downward force and report pain location.",
+      "Repeat in the same position with the palm/thumb turned upward.",
+      "Compare whether pain changes and whether it is deep within the joint or localized over the AC joint."
+    ],
+    "positive": "Deep joint pain or clicking that is greater in the thumb-down position and decreases in the palm-up position may support labral/biceps-anchor involvement; focal AC pain may indicate AC involvement.",
+    "meaning": "Not definitive for a SLAP lesion; use history, other tests and appropriate referral/imaging decisions.",
+    "caution": "Avoid heavy resistance and do not interpret pain alone as a labral tear."
+  },
+  "Crank Test": {
+    "purpose": "Provokes symptoms that may be associated with glenoid labral pathology.",
+    "patient": "Supine, shoulder elevated approximately 160° in the scapular plane, elbow flexed or arm supported as appropriate.",
+    "therapist": "Stand beside the shoulder and support the arm while controlling axial loading and rotation.",
+    "steps": [
+      "Explain the test and position the shoulder in a comfortable elevated position.",
+      "Apply a gentle axial load through the humerus toward the glenoid.",
+      "Slowly rotate the humerus internally and externally within tolerance.",
+      "Ask about familiar deep joint pain, catching or clicking; compare sides only if appropriate."
+    ],
+    "positive": "Reproduction of familiar deep shoulder pain or a painful click/catch during loaded rotation.",
+    "meaning": "May suggest labral pathology but is not specific and should not be used alone to diagnose a tear.",
+    "caution": "Avoid axial loading in acute injury, instability, suspected fracture or marked pain."
+  },
+  "Compression-Rotation Test": {
+    "purpose": "Assesses for symptoms that may be associated with glenoid labral pathology during compression and rotation.",
+    "patient": "Supine with shoulder abducted approximately 90° and elbow flexed 90°, supported.",
+    "therapist": "Stand beside the shoulder and control the arm and humeral head.",
+    "steps": [
+      "Position the shoulder and elbow at approximately 90° flexion/abduction as tolerated.",
+      "Apply a gentle axial compressive load through the humerus toward the glenoid.",
+      "Maintain light compression while slowly rotating the humerus internally and externally.",
+      "Record familiar pain, clicking or catching and the direction that reproduces symptoms."
+    ],
+    "positive": "Reproduction of familiar deep joint pain or painful catching/clicking.",
+    "meaning": "May raise suspicion of labral involvement but has limited standalone diagnostic value.",
+    "caution": "Do not force compression or rotation in acute injury, instability or severe pain."
+  },
+  "Upper Cut Test": {
+    "purpose": "Provokes symptoms associated with long-head biceps tendon or biceps-labral complex.",
+    "patient": "Standing or seated with elbow flexed to 90°, forearm supinated and fist near the waist.",
+    "therapist": "Stand in front and place a hand under or in front of the patient's fist to provide controlled resistance.",
+    "steps": [
+      "Position the elbow at 90° and forearm supinated.",
+      "Ask the patient to perform an upward punching/uppercut motion toward the opposite shoulder.",
+      "Apply gentle downward resistance to the fist during the movement.",
+      "Ask whether familiar pain is felt in the bicipital groove or anterior shoulder; compare sides."
+    ],
+    "positive": "Reproduction of familiar anterior shoulder/bicipital groove pain, sometimes with a painful click.",
+    "meaning": "May support long-head biceps or biceps-labral complex involvement; not diagnostic alone.",
+    "caution": "Use low resistance and avoid if acute biceps rupture or severe pain is suspected."
+  },
+  "Speed's Test": {
+    "purpose": "Provokes the long-head biceps tendon/biceps-labral complex with resisted shoulder flexion.",
+    "patient": "Seated or standing, shoulder flexed about 90°, elbow straight and forearm supinated (palm up).",
+    "therapist": "Stand in front and apply gradual downward resistance at the distal forearm while stabilizing the shoulder as needed.",
+    "steps": [
+      "Position the arm at 90° forward flexion with elbow extended and palm up.",
+      "Ask the patient to hold the position.",
+      "Apply gentle downward resistance while the patient resists shoulder flexion.",
+      "Record whether familiar pain occurs in the anterior shoulder/bicipital groove; compare sides."
+    ],
+    "positive": "Reproduction of localized anterior shoulder/bicipital groove pain during resisted flexion.",
+    "meaning": "May indicate long-head biceps-related pain but has limited specificity; correlate with palpation and other findings.",
+    "caution": "Avoid strong resistance if acute biceps injury or severe pain is suspected."
+  },
+  "Yergason's Test": {
+    "purpose": "Assesses symptoms associated with the long-head biceps tendon and possible bicipital groove instability.",
+    "patient": "Seated or standing with elbow flexed to 90° and forearm pronated (palm down).",
+    "therapist": "Stand in front, stabilize the elbow against the trunk or with one hand, and hold the patient's hand/wrist.",
+    "steps": [
+      "Keep the elbow flexed to 90° and close to the side.",
+      "Ask the patient to supinate the forearm and externally rotate the shoulder against gentle resistance.",
+      "Palpate the bicipital groove if trained and appropriate, noting tendon movement or pain.",
+      "Compare symptoms with the other side."
+    ],
+    "positive": "Familiar pain in the bicipital groove or palpable painful snapping/subluxation of the tendon.",
+    "meaning": "May support biceps tendon pathology or instability; a negative result does not exclude it.",
+    "caution": "Use controlled resistance and avoid forceful rotation in acute injury."
+  },
+  "Bicipital Groove Tenderness": {
+    "purpose": "Assesses localized tenderness over the long-head biceps tendon in the intertubercular groove.",
+    "patient": "Seated with shoulder relaxed and arm by the side; elbow may be flexed comfortably.",
+    "therapist": "Stand in front and locate the bicipital groove on the anterior proximal humerus using anatomical landmarks.",
+    "steps": [
+      "Explain palpation and obtain consent.",
+      "Identify the bicipital groove between the greater and lesser tubercles with the arm gently rotated as needed.",
+      "Apply light, graded palpation pressure over the tendon.",
+      "Ask whether the tenderness reproduces the patient's familiar pain and compare with the other side."
+    ],
+    "positive": "Focal tenderness reproducing the patient's familiar anterior shoulder pain.",
+    "meaning": "May support long-head biceps tendon involvement but is not specific; nearby structures can also be tender.",
+    "caution": "Avoid deep or forceful pressure and do not palpate over an acute injury or wound."
+  },
+  "AC Joint Swelling Inspection": {
+    "purpose": "Screens for visible swelling, prominence or deformity around the acromioclavicular joint.",
+    "patient": "Seated or standing with both shoulders exposed as appropriate and arms relaxed.",
+    "therapist": "Stand in front and behind to compare both AC joints and clavicles.",
+    "steps": [
+      "Inspect both shoulders at rest from anterior, superior and posterior views.",
+      "Compare contour, swelling, bruising, step deformity and clavicle alignment.",
+      "Ask about trauma, tenderness and functional symptoms.",
+      "Document visible asymmetry; follow with palpation and appropriate assessment."
+    ],
+    "positive": "Visible swelling, prominence or step deformity compared with the other side.",
+    "meaning": "May occur with AC joint injury, inflammation or chronic changes; requires clinical context.",
+    "caution": "A deformity after trauma warrants assessment for fracture/dislocation; do not attempt to reduce it."
+  },
+  "Passive Shoulder Abduction": {
+    "purpose": "Assesses passive shoulder abduction range and symptom response; it is a general movement examination rather than a standalone special test.",
+    "patient": "Supine or seated, arm relaxed.",
+    "therapist": "Stand beside the tested arm, support the elbow and wrist, and monitor scapular movement.",
+    "steps": [
+      "Explain the movement and ask the patient to report pain or apprehension.",
+      "Support the arm and slowly abduct it in the scapular plane.",
+      "Observe range, end-feel, pain and scapular substitution.",
+      "Compare with the opposite side and document the angle and symptoms."
+    ],
+    "positive": "Restricted or painful passive range, or reproduction of familiar AC-region symptoms when interpreted with the full examination.",
+    "meaning": "Provides information about joint mobility and irritability; isolated range findings do not identify a specific lesion.",
+    "caution": "Do not force through pain or a hard/abnormal endpoint; stop if instability or acute injury is suspected."
+  },
+  "Passive External Rotation at 90° Abduction": {
+    "purpose": "Assesses passive external rotation at 90° shoulder abduction and symptom response; may contribute to AC/shoulder differential assessment.",
+    "patient": "Supine, shoulder abducted toward 90° and elbow flexed 90°, only as tolerated.",
+    "therapist": "Stand beside the shoulder, support the elbow and wrist, and stabilize the scapula if needed.",
+    "steps": [
+      "Position the shoulder and elbow at 90° if available without pain.",
+      "Slowly rotate the forearm backward to externally rotate the shoulder.",
+      "Monitor end-feel, range, apprehension and pain location.",
+      "Compare with the opposite side; document any limitation or familiar AC-region pain."
+    ],
+    "positive": "Pain or restricted movement relative to the other side; the meaning depends on the full examination and symptom location.",
+    "meaning": "A movement assessment rather than a specific diagnostic test; do not infer AC pathology from this finding alone.",
+    "caution": "Avoid end-range force in instability, acute injury or marked pain."
+  },
+  "AC Joint Tenderness": {
+    "purpose": "Assesses focal tenderness directly over the acromioclavicular joint.",
+    "patient": "Seated or standing with shoulder relaxed.",
+    "therapist": "Stand in front and identify the AC joint at the lateral clavicle where it meets the acromion.",
+    "steps": [
+      "Explain the palpation and obtain consent.",
+      "Locate the AC joint using the clavicle and acromion landmarks.",
+      "Apply gentle direct pressure over the joint, avoiding excessive force.",
+      "Ask whether this reproduces the patient's familiar pain and compare with the opposite side."
+    ],
+    "positive": "Localized tenderness at the AC joint that reproduces familiar symptoms.",
+    "meaning": "May support AC joint involvement but can be present in several shoulder conditions and in asymptomatic people.",
+    "caution": "Use light pressure after trauma; visible deformity or suspected fracture requires further assessment."
+  },
+  "Cross-Body Adduction Test": {
+    "purpose": "Provokes AC joint symptoms through horizontal adduction of the shoulder.",
+    "patient": "Seated or standing with shoulder relaxed.",
+    "therapist": "Stand beside or behind the patient and guide the arm across the chest while stabilizing the scapula if needed.",
+    "steps": [
+      "Flex the shoulder to approximately 90°.",
+      "Gently move the arm horizontally across the chest toward the opposite shoulder.",
+      "Ask the patient to identify the location and quality of any pain.",
+      "Stop at symptom onset or firm resistance; compare sides if appropriate."
+    ],
+    "positive": "Familiar, localized pain directly over the AC joint; posterior shoulder stretch alone is not a classic positive response.",
+    "meaning": "May support AC joint pathology when localized pain is reproduced; interpret with palpation and history.",
+    "caution": "Avoid forcing across-body movement after acute trauma or with severe pain."
+  },
+  "Paxinos Sign": {
+    "purpose": "Provokes the AC joint by applying compression between the acromion and clavicle.",
+    "patient": "Seated with the tested arm relaxed at the side.",
+    "therapist": "Stand beside the patient; one hand contacts the posterior acromion and the other the mid-clavicle.",
+    "steps": [
+      "Explain the test and identify the AC joint landmarks.",
+      "Place fingers/thumb over the posterior acromion and the other hand over the mid-clavicle.",
+      "Apply a gentle opposing compression to approximate the acromion and clavicle.",
+      "Ask whether familiar localized AC joint pain is reproduced; compare sides."
+    ],
+    "positive": "Reproduction of localized pain at the AC joint.",
+    "meaning": "May support AC joint pathology but should be combined with other findings.",
+    "caution": "Use very gentle pressure, particularly after trauma or where deformity is present."
+  },
+  "Kim Test": {
+    "purpose": "Assesses posterior-inferior shoulder instability and may provoke symptoms associated with posteroinferior labral injury.",
+    "patient": "Seated, shoulder abducted approximately 90° in the scapular plane and elbow flexed 90°.",
+    "therapist": "Stand behind or beside the patient, support the elbow and control the humeral head.",
+    "steps": [
+      "Explain the maneuver and ensure the shoulder is relaxed.",
+      "Position the shoulder at approximately 90° abduction in the scapular plane.",
+      "Apply a gentle axial load through the humerus while guiding the arm diagonally upward and backward as described in the standardized technique.",
+      "Monitor for a sudden painful jerk, clunk or apprehension; stop immediately if instability symptoms occur."
+    ],
+    "positive": "Sudden posterior shoulder pain, painful jerk or apprehension during the maneuver.",
+    "meaning": "May indicate posteroinferior labral pathology or instability; requires correlation with history and other tests.",
+    "caution": "This is a provocative instability test. Avoid after recent dislocation, acute trauma or suspected fracture; perform only with appropriate training."
+  },
+  "Jerk Test": {
+    "purpose": "Assesses posterior shoulder instability and may provoke symptoms associated with posteroinferior labral pathology.",
+    "patient": "Seated with shoulder flexed to approximately 90° and internally rotated; elbow flexed.",
+    "therapist": "Stand behind the patient, stabilize the scapula and support the elbow/arm.",
+    "steps": [
+      "Explain that the patient should report pain or a slipping sensation.",
+      "Apply a gentle axial load through the humerus while horizontally adducting the arm across the body.",
+      "Maintain the load and slowly move the arm toward the side, observing for a clunk or shift.",
+      "Stop if pain or apprehension is significant; compare only if safe."
+    ],
+    "positive": "A reproducible posterior clunk/jerk, especially when associated with pain or instability symptoms.",
+    "meaning": "May support posterior instability or posterior labral involvement; a painless click alone is not necessarily pathological.",
+    "caution": "Avoid forceful loading in acute injury, recent dislocation or severe pain."
+  },
+  "Coracoid Pain Test": {
+    "purpose": "Described as a provocative palpation test for anterior shoulder pain; evidence and standardization are limited.",
+    "patient": "Seated with shoulder relaxed and arm supported.",
+    "therapist": "Stand in front and identify the coracoid process using careful anatomical palpation.",
+    "steps": [
+      "Explain the test and obtain consent.",
+      "Palpate the coracoid process gently and identify the patient's response.",
+      "Palpate comparison points around the shoulder, such as the AC joint and subacromial region, using similar pressure.",
+      "Record whether pain is focal and reproduces the patient's familiar symptoms."
+    ],
+    "positive": "Marked, familiar tenderness localized to the coracoid region compared with adjacent sites.",
+    "meaning": "This finding is nonspecific and should not be used alone to diagnose a particular shoulder disorder.",
+    "caution": "Avoid forceful palpation; use caution with recent trauma, fracture suspicion or local inflammation."
+  }
+};
+const shoulderAliases: Record<string,string> = {
+  "Jobe's Empty Can Test":"Empty Can Test (Jobe's Test)",
+  "Lift-Off Test":"Gerber Lift-Off Test",
+  "Hawkins–Kennedy Test":"Hawkins-Kennedy Test",
+  "Neer Test":"Neer Sign",
+  "Anterior Drawer Test of the Shoulder":"Anterior Drawer Test of the Shoulder",
+  "AC Joint Swelling Inspection":"AC Joint Swelling Inspection"
+};
+for (const t of tests) {
+  if (t.region !== "Shoulder") continue;
+  const key = shoulderAliases[t.name] || t.name;
+  const protocol = shoulderProtocols[key];
+  if (protocol) Object.assign(t, protocol, {catalogOnly:false});
+}
+
 const regions = ["All", ...Array.from(new Set(tests.map(t=>t.region)))];
 
 type PositionGuide = {label:string;status:string;patient:string;therapist:string;steps:string[]};
@@ -1064,6 +1545,7 @@ function Page() {
           <div><h3 className="font-bold text-primary">Positive finding</h3><p>{t.positive}</p></div>
           <div><h3 className="font-bold text-primary">Clinical interpretation</h3><p>{t.meaning}</p></div>
           <div className="rounded-lg border border-warning/30 bg-warning-soft p-3"><h3 className="font-bold">Safety / precautions</h3><p>{t.caution}</p></div>
+          {t.region === "Shoulder" && <p className="text-xs text-muted-foreground">Clinical references: <a className="underline" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6044121/" target="_blank" rel="noreferrer">Comprehensive Examination of the Athlete’s Shoulder</a>; <a className="underline" href="https://www.ncbi.nlm.nih.gov/books/NBK538309/" target="_blank" rel="noreferrer">Comprehensive Shoulder Evaluation Strategies</a>; <a className="underline" href="https://www.merckmanuals.com/professional/musculoskeletal-and-connective-tissue-disorders/approach-to-the-patient-with-joint-symptoms/evaluation-of-the-shoulder" target="_blank" rel="noreferrer">Merck Manual: Evaluation of the Shoulder</a>.</p>}
           </>}
         </div>}
       </Card>)}</div>
