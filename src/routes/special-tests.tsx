@@ -7,7 +7,7 @@ export const Route = createFileRoute("/special-tests")({
   component: Page,
 });
 
-type Test = {name:string;region:string;purpose:string;patient:string;therapist:string;steps:string[];positive:string;meaning:string;caution:string};
+type Test = {name:string;region:string;purpose:string;patient:string;therapist:string;steps:string[];positive:string;meaning:string;caution:string;catalogOnly?:boolean};
 const tests:Test[] = [
   {name:"Anterior Drawer Test (Ankle)",region:"Ankle & Foot",purpose:"Assess anterior talofibular ligament (ATFL) laxity following a lateral ankle injury.",patient:"Supine or sitting with knee flexed and ankle relaxed in slight plantarflexion.",therapist:"Stabilize the distal tibia/fibula with one hand and grasp the posterior calcaneus with the other.",steps:["Screen for fracture risk and obtain consent.","Stabilize the lower leg while gently translating the talus/calcaneus anteriorly.","Compare movement, symptoms and end-feel with the opposite ankle."],positive:"Excessive anterior translation or a softer endpoint relative to the other side.",meaning:"May support lateral ankle ligament injury in combination with the history and examination.",caution:"Avoid with suspected fracture, severe acute swelling or marked pain."},
   {name:"Talar Tilt Test (Inversion)",region:"Ankle & Foot",purpose:"Assess lateral ankle ligament laxity, especially the calcaneofibular ligament.",patient:"Sitting or supine with lower leg supported and ankle relaxed.",therapist:"Stabilize distal tibia and fibula while holding the calcaneus.",steps:["Screen for fracture or severe acute injury.","Apply gentle inversion stress through the hindfoot while stabilizing the lower leg.","Compare tilt, pain and end-feel with the other side."],positive:"Greater inversion laxity or a soft endpoint compared with the other ankle.",meaning:"Can support lateral ligament injury; technique and ankle position influence which structures are stressed.",caution:"Avoid forceful inversion in an acutely injured or unstable ankle."},
@@ -62,6 +62,903 @@ const tests:Test[] = [
   {name:"Postural Assessment",region:"Gait & Posture",purpose:"Describe static alignment and postural strategies relevant to symptoms and function.",patient:"Stand comfortably in usual posture with feet positioned naturally; expose only the area necessary and maintain dignity.",therapist:"Observe at eye level from anterior, lateral and posterior views; use landmarks consistently.",steps:["Explain that posture is descriptive and does not by itself identify the cause of pain.","Observe head, shoulder, spinal, pelvic, hip, knee and foot alignment from multiple views.","Note asymmetry, weight distribution and comfortable movement into different positions.","Record findings neutrally and correlate with function, symptoms and movement testing."],positive:"Document observed asymmetry or posture that is associated with symptoms or functional limitation; there is no single universally 'abnormal' posture.",meaning:"Provides context for movement assessment; static posture alone should not be used to diagnose pain or structural pathology.",caution:"Avoid shaming language or forcing a 'correct' posture; stop if standing causes symptoms or instability."},
   {name:"Resting Vital Signs",region:"Vital Signs",purpose:"Establish baseline physiological status before exercise or functional testing when clinically indicated.",patient:"Rest seated or supine in a quiet environment; use correctly sized blood-pressure cuff and validated equipment.",therapist:"Clinician trained in vital-sign measurement; position equipment correctly and explain the procedure.",steps:["Allow a quiet rest period and ask about relevant symptoms or recent exertion.","Measure pulse rate/rhythm, blood pressure, respiratory rate and oxygen saturation as indicated.","Repeat unexpected readings after checking technique and equipment.","Document position, device, values, symptoms and relevant context."],positive:"Values outside expected or patient-specific ranges, concerning trends or symptoms require clinical interpretation and may require medical review.",meaning:"Helps assess safety for activity; interpret using current guidelines, baseline and clinical context rather than a single isolated value.",caution:"Follow local escalation protocols; defer exercise and seek urgent assessment for concerning symptoms or unstable observations."}
 ];
+
+// Expanded regional catalogue. Entries are indexed here while detailed protocols are reviewed and added.
+const expandedCatalog: {name:string;region:string}[] = [
+  {
+    "name": "Drop Arm Test",
+    "region": "Shoulder"
+  },
+  {
+    "name": "External Rotation Lag Sign",
+    "region": "Shoulder"
+  },
+  {
+    "name": "Empty Can Test (Jobe's Test)",
+    "region": "Shoulder"
+  },
+  {
+    "name": "Full Can Test",
+    "region": "Shoulder"
+  },
+  {
+    "name": "Bear Hug Test",
+    "region": "Shoulder"
+  },
+  {
+    "name": "Gerber Lift-Off Test",
+    "region": "Shoulder"
+  },
+  {
+    "name": "Internal Rotation Lag Sign",
+    "region": "Shoulder"
+  },
+  {
+    "name": "Belly Press Test",
+    "region": "Shoulder"
+  },
+  {
+    "name": "Belly-Off Sign",
+    "region": "Shoulder"
+  },
+  {
+    "name": "Hornblower's Sign",
+    "region": "Shoulder"
+  },
+  {
+    "name": "Neer Sign",
+    "region": "Shoulder"
+  },
+  {
+    "name": "Hawkins-Kennedy Test",
+    "region": "Shoulder"
+  },
+  {
+    "name": "Painful Arc Test",
+    "region": "Shoulder"
+  },
+  {
+    "name": "Resisted External Rotation Test",
+    "region": "Shoulder"
+  },
+  {
+    "name": "Anterior Apprehension Test",
+    "region": "Shoulder"
+  },
+  {
+    "name": "Relocation Test",
+    "region": "Shoulder"
+  },
+  {
+    "name": "Release Test (Surprise Test)",
+    "region": "Shoulder"
+  },
+  {
+    "name": "Anterior Drawer Test of the Shoulder",
+    "region": "Shoulder"
+  },
+  {
+    "name": "O'Brien Active Compression Test",
+    "region": "Shoulder"
+  },
+  {
+    "name": "Crank Test",
+    "region": "Shoulder"
+  },
+  {
+    "name": "Compression-Rotation Test",
+    "region": "Shoulder"
+  },
+  {
+    "name": "Upper Cut Test",
+    "region": "Shoulder"
+  },
+  {
+    "name": "Speed's Test",
+    "region": "Shoulder"
+  },
+  {
+    "name": "Yergason's Test",
+    "region": "Shoulder"
+  },
+  {
+    "name": "Bicipital Groove Tenderness",
+    "region": "Shoulder"
+  },
+  {
+    "name": "AC Joint Swelling Inspection",
+    "region": "Shoulder"
+  },
+  {
+    "name": "Passive Shoulder Abduction",
+    "region": "Shoulder"
+  },
+  {
+    "name": "Passive External Rotation at 90° Abduction",
+    "region": "Shoulder"
+  },
+  {
+    "name": "AC Joint Tenderness",
+    "region": "Shoulder"
+  },
+  {
+    "name": "Cross-Body Adduction Test",
+    "region": "Shoulder"
+  },
+  {
+    "name": "Paxinos Sign",
+    "region": "Shoulder"
+  },
+  {
+    "name": "Kim Test",
+    "region": "Shoulder"
+  },
+  {
+    "name": "Jerk Test",
+    "region": "Shoulder"
+  },
+  {
+    "name": "Coracoid Pain Test",
+    "region": "Shoulder"
+  },
+  {
+    "name": "Hook Test",
+    "region": "Elbow"
+  },
+  {
+    "name": "Biceps Crease Interval",
+    "region": "Elbow"
+  },
+  {
+    "name": "Passive Forearm Pronation Test",
+    "region": "Elbow"
+  },
+  {
+    "name": "Moving Valgus Stress Test",
+    "region": "Elbow"
+  },
+  {
+    "name": "Milking Maneuver",
+    "region": "Elbow"
+  },
+  {
+    "name": "Tinel Sign at the Cubital Tunnel",
+    "region": "Elbow"
+  },
+  {
+    "name": "Elbow Flexion Test with Pressure over the Ulnar Nerve",
+    "region": "Elbow"
+  },
+  {
+    "name": "Ulnar Nerve Tenderness to Palpation",
+    "region": "Elbow"
+  },
+  {
+    "name": "Elbow Flexion Test without Pressure",
+    "region": "Elbow"
+  },
+  {
+    "name": "Palpable Ulnar Nerve Thickening",
+    "region": "Elbow"
+  },
+  {
+    "name": "Scratch Collapse Test at the Cubital Tunnel",
+    "region": "Elbow"
+  },
+  {
+    "name": "Cozen Test",
+    "region": "Elbow"
+  },
+  {
+    "name": "Mill Test",
+    "region": "Elbow"
+  },
+  {
+    "name": "Maudsley Test",
+    "region": "Elbow"
+  },
+  {
+    "name": "Elbow Extension Test",
+    "region": "Elbow"
+  },
+  {
+    "name": "Posterolateral Rotatory Drawer Test",
+    "region": "Elbow"
+  },
+  {
+    "name": "Phalen Test",
+    "region": "Wrist & Hand"
+  },
+  {
+    "name": "Tinel Sign at the Wrist",
+    "region": "Wrist & Hand"
+  },
+  {
+    "name": "Carpal Compression Test (Durkan)",
+    "region": "Wrist & Hand"
+  },
+  {
+    "name": "Hand Symptom Diagram (Katz)",
+    "region": "Wrist & Hand"
+  },
+  {
+    "name": "Median Nerve Territory Sensory Test",
+    "region": "Wrist & Hand"
+  },
+  {
+    "name": "Abductor Pollicis Brevis Strength Test",
+    "region": "Wrist & Hand"
+  },
+  {
+    "name": "Hand Elevation Test (Ahn)",
+    "region": "Wrist & Hand"
+  },
+  {
+    "name": "Semmes-Weinstein Monofilament Test",
+    "region": "Wrist & Hand"
+  },
+  {
+    "name": "WHAT Test",
+    "region": "Wrist & Hand"
+  },
+  {
+    "name": "Eichhoff Test",
+    "region": "Wrist & Hand"
+  },
+  {
+    "name": "Finkelstein Test",
+    "region": "Wrist & Hand"
+  },
+  {
+    "name": "Watson Test (Scaphoid Shift)",
+    "region": "Wrist & Hand"
+  },
+  {
+    "name": "Reagan Lunotriquetral Ballottement Test",
+    "region": "Wrist & Hand"
+  },
+  {
+    "name": "Ulnar Fovea Sign",
+    "region": "Wrist & Hand"
+  },
+  {
+    "name": "TFCC Compression Stress Test",
+    "region": "Wrist & Hand"
+  },
+  {
+    "name": "Trapeziometacarpal Grind Test",
+    "region": "Wrist & Hand"
+  },
+  {
+    "name": "Thumb Traction-Shift Test",
+    "region": "Wrist & Hand"
+  },
+  {
+    "name": "Anatomical Snuffbox Tenderness",
+    "region": "Wrist & Hand"
+  },
+  {
+    "name": "Pain on Ulnar Deviation of the Wrist",
+    "region": "Wrist & Hand"
+  },
+  {
+    "name": "Resisted Pronation-Supination Test",
+    "region": "Wrist & Hand"
+  },
+  {
+    "name": "ECU Synergy Test",
+    "region": "Wrist & Hand"
+  },
+  {
+    "name": "Thumb MCP Valgus Stress Test",
+    "region": "Wrist & Hand"
+  },
+  {
+    "name": "FADIR Test",
+    "region": "Hip"
+  },
+  {
+    "name": "FABER Test (Patrick Test)",
+    "region": "Hip"
+  },
+  {
+    "name": "Painful Maximal Squat",
+    "region": "Hip"
+  },
+  {
+    "name": "Toe-In Walking Test",
+    "region": "Hip"
+  },
+  {
+    "name": "Stinchfield Test",
+    "region": "Hip"
+  },
+  {
+    "name": "Log Roll Test",
+    "region": "Hip"
+  },
+  {
+    "name": "Scour (Quadrant) Test",
+    "region": "Hip"
+  },
+  {
+    "name": "Active Hip Flexion Test",
+    "region": "Hip"
+  },
+  {
+    "name": "Painful Active Hip Extension",
+    "region": "Hip"
+  },
+  {
+    "name": "Passive Hip Internal Rotation",
+    "region": "Hip"
+  },
+  {
+    "name": "Squat for Posterior Hip Pain",
+    "region": "Hip"
+  },
+  {
+    "name": "Groin Pain with Passive Abduction/Adduction",
+    "region": "Hip"
+  },
+  {
+    "name": "Passive Hip Adduction",
+    "region": "Hip"
+  },
+  {
+    "name": "Hip Abductor Strength Test",
+    "region": "Hip"
+  },
+  {
+    "name": "30-Second Single-Leg Stance",
+    "region": "Hip"
+  },
+  {
+    "name": "Greater Trochanter Tenderness",
+    "region": "Hip"
+  },
+  {
+    "name": "Trendelenburg Sign",
+    "region": "Hip"
+  },
+  {
+    "name": "Active Piriformis Test",
+    "region": "Hip"
+  },
+  {
+    "name": "Seated Piriformis Stretch Test",
+    "region": "Hip"
+  },
+  {
+    "name": "Long Stride Walking Test",
+    "region": "Hip"
+  },
+  {
+    "name": "Ischiofemoral Impingement Test",
+    "region": "Hip"
+  },
+  {
+    "name": "AB-HEER Test",
+    "region": "Hip"
+  },
+  {
+    "name": "Prone Hip Instability Test",
+    "region": "Hip"
+  },
+  {
+    "name": "HEER Test",
+    "region": "Hip"
+  },
+  {
+    "name": "Patellar-Pubic Percussion Test",
+    "region": "Hip"
+  },
+  {
+    "name": "Lachman Test",
+    "region": "Knee"
+  },
+  {
+    "name": "Anterior Drawer Test (Knee)",
+    "region": "Knee"
+  },
+  {
+    "name": "Pivot Shift Test",
+    "region": "Knee"
+  },
+  {
+    "name": "Lever Sign (Lelli Test)",
+    "region": "Knee"
+  },
+  {
+    "name": "Posterior Drawer Test",
+    "region": "Knee"
+  },
+  {
+    "name": "Posterior Sag Sign (Godfrey Test)",
+    "region": "Knee"
+  },
+  {
+    "name": "Quadriceps Active Test",
+    "region": "Knee"
+  },
+  {
+    "name": "Joint Line Tenderness",
+    "region": "Knee"
+  },
+  {
+    "name": "McMurray Test",
+    "region": "Knee"
+  },
+  {
+    "name": "Thessaly Test",
+    "region": "Knee"
+  },
+  {
+    "name": "Apley Compression Test",
+    "region": "Knee"
+  },
+  {
+    "name": "Ege Test",
+    "region": "Knee"
+  },
+  {
+    "name": "Valgus Stress Test at 30°",
+    "region": "Knee"
+  },
+  {
+    "name": "Valgus Stress Test at 0°",
+    "region": "Knee"
+  },
+  {
+    "name": "Varus Stress Test",
+    "region": "Knee"
+  },
+  {
+    "name": "Pain During Squatting",
+    "region": "Knee"
+  },
+  {
+    "name": "Patellar Tilt Test",
+    "region": "Knee"
+  },
+  {
+    "name": "Resisted Quadriceps Contraction Test",
+    "region": "Knee"
+  },
+  {
+    "name": "Patellar Facet Tenderness",
+    "region": "Knee"
+  },
+  {
+    "name": "Patellar Apprehension Test",
+    "region": "Knee"
+  },
+  {
+    "name": "Ballottement Test (Patellar Tap)",
+    "region": "Knee"
+  },
+  {
+    "name": "Mediopatellar Plica Test",
+    "region": "Knee"
+  },
+  {
+    "name": "Moving Patellar Apprehension Test",
+    "region": "Knee"
+  },
+  {
+    "name": "ACR Clinical Criteria for Knee Osteoarthritis",
+    "region": "Knee"
+  },
+  {
+    "name": "Royal London Hospital Test (Patellar Tendon)",
+    "region": "Knee"
+  },
+  {
+    "name": "Patellar Tendon Palpation Tenderness",
+    "region": "Knee"
+  },
+  {
+    "name": "Anterior Drawer Test (Ankle)",
+    "region": "Ankle & Foot"
+  },
+  {
+    "name": "ATFL Tenderness to Palpation",
+    "region": "Ankle & Foot"
+  },
+  {
+    "name": "Talar Tilt Test",
+    "region": "Ankle & Foot"
+  },
+  {
+    "name": "Anterior Tibiofibular Ligament Tenderness",
+    "region": "Ankle & Foot"
+  },
+  {
+    "name": "Dorsiflexion-External Rotation Stress Test (Kleiger)",
+    "region": "Ankle & Foot"
+  },
+  {
+    "name": "Squeeze Test (Syndesmosis)",
+    "region": "Ankle & Foot"
+  },
+  {
+    "name": "Dorsiflexion Lunge with Compression",
+    "region": "Ankle & Foot"
+  },
+  {
+    "name": "Ottawa Ankle and Midfoot Rules",
+    "region": "Ankle & Foot"
+  },
+  {
+    "name": "Thompson Test (Simmonds Calf Squeeze)",
+    "region": "Ankle & Foot"
+  },
+  {
+    "name": "Matles Test",
+    "region": "Ankle & Foot"
+  },
+  {
+    "name": "Achilles Tendon Palpable Gap",
+    "region": "Ankle & Foot"
+  },
+  {
+    "name": "Achilles Tendon Tenderness",
+    "region": "Ankle & Foot"
+  },
+  {
+    "name": "Arc Sign",
+    "region": "Ankle & Foot"
+  },
+  {
+    "name": "Royal London Hospital Test (Achilles Tendon)",
+    "region": "Ankle & Foot"
+  },
+  {
+    "name": "Intermetatarsal Space Squeeze Test",
+    "region": "Ankle & Foot"
+  },
+  {
+    "name": "Mulder's Click",
+    "region": "Ankle & Foot"
+  },
+  {
+    "name": "Molloy Lateral Synovial Impingement Test",
+    "region": "Ankle & Foot"
+  },
+  {
+    "name": "Triple Compression Stress Test",
+    "region": "Ankle & Foot"
+  },
+  {
+    "name": "Tibial Fulcrum Test",
+    "region": "Ankle & Foot"
+  },
+  {
+    "name": "Heel Percussion Test",
+    "region": "Ankle & Foot"
+  },
+  {
+    "name": "Tuning Fork Test (128 Hz)",
+    "region": "Ankle & Foot"
+  },
+  {
+    "name": "Windlass Test",
+    "region": "Ankle & Foot"
+  },
+  {
+    "name": "Tarsal Tunnel Tinel Sign",
+    "region": "Ankle & Foot"
+  },
+  {
+    "name": "Spurling Test",
+    "region": "Cervical"
+  },
+  {
+    "name": "Upper Limb Neurodynamic Test 1 (ULNT1 — Median Bias)",
+    "region": "Cervical"
+  },
+  {
+    "name": "Upper Limb Neurodynamic Test 2A (ULNT2A — Median Bias)",
+    "region": "Cervical"
+  },
+  {
+    "name": "Upper Limb Neurodynamic Test 2B (ULNT2B — Radial Bias)",
+    "region": "Cervical"
+  },
+  {
+    "name": "Upper Limb Neurodynamic Test 3 (ULNT3 — Ulnar Bias)",
+    "region": "Cervical"
+  },
+  {
+    "name": "Shoulder Abduction Test (Bakody Sign)",
+    "region": "Cervical"
+  },
+  {
+    "name": "Cervical Distraction Test",
+    "region": "Cervical"
+  },
+  {
+    "name": "Cervical Rotation Less Than 60°",
+    "region": "Cervical"
+  },
+  {
+    "name": "Arm Squeeze Test",
+    "region": "Cervical"
+  },
+  {
+    "name": "Hoffmann Sign",
+    "region": "Cervical"
+  },
+  {
+    "name": "Babinski Sign",
+    "region": "Cervical"
+  },
+  {
+    "name": "Inverted Supinator Sign",
+    "region": "Cervical"
+  },
+  {
+    "name": "Gait Deviation Assessment",
+    "region": "Cervical"
+  },
+  {
+    "name": "Ankle Clonus Test",
+    "region": "Cervical"
+  },
+  {
+    "name": "Patellar Hyperreflexia Test",
+    "region": "Cervical"
+  },
+  {
+    "name": "Cervical Flexion-Rotation Test",
+    "region": "Cervical"
+  },
+  {
+    "name": "Sharp-Purser Test",
+    "region": "Cervical"
+  },
+  {
+    "name": "Wall-Occiput Distance",
+    "region": "Thoracic"
+  },
+  {
+    "name": "Closed-Fist Percussion Sign",
+    "region": "Thoracic"
+  },
+  {
+    "name": "Supine Sign",
+    "region": "Thoracic"
+  },
+  {
+    "name": "Ronga Score for Chest Wall Syndrome",
+    "region": "Thoracic"
+  },
+  {
+    "name": "Adams Forward Bend Test",
+    "region": "Thoracic"
+  },
+  {
+    "name": "Scoliometer / Angle of Trunk Rotation",
+    "region": "Thoracic"
+  },
+  {
+    "name": "Straight Leg Raise (SLR / Lasègue)",
+    "region": "Lumbar"
+  },
+  {
+    "name": "Crossed Straight Leg Raise",
+    "region": "Lumbar"
+  },
+  {
+    "name": "Slump Test",
+    "region": "Lumbar"
+  },
+  {
+    "name": "Dermatomal Sensory Examination",
+    "region": "Lumbar"
+  },
+  {
+    "name": "Myotomal Strength Examination",
+    "region": "Lumbar"
+  },
+  {
+    "name": "SI Joint Distraction Test",
+    "region": "Lumbar"
+  },
+  {
+    "name": "Thigh Thrust Test",
+    "region": "Lumbar"
+  },
+  {
+    "name": "SI Joint Compression Test",
+    "region": "Lumbar"
+  },
+  {
+    "name": "Sacral Thrust Test",
+    "region": "Lumbar"
+  },
+  {
+    "name": "Gaenslen Test",
+    "region": "Lumbar"
+  },
+  {
+    "name": "Wide-Based Gait Assessment",
+    "region": "Lumbar"
+  },
+  {
+    "name": "Modified Romberg Test",
+    "region": "Lumbar"
+  },
+  {
+    "name": "Two-Stage Treadmill Test",
+    "region": "Lumbar"
+  },
+  {
+    "name": "Passive Lumbar Extension Test",
+    "region": "Lumbar"
+  },
+  {
+    "name": "Prone Instability Test (Lumbar)",
+    "region": "Lumbar"
+  },
+  {
+    "name": "Aberrant Lumbar Movement Assessment",
+    "region": "Lumbar"
+  },
+  {
+    "name": "Centralization with Repeated Movements",
+    "region": "Lumbar"
+  },
+  {
+    "name": "Femoral Nerve Stretch Test",
+    "region": "Lumbar"
+  },
+  {
+    "name": "Single-Leg Sit-to-Stand Test",
+    "region": "Lumbar"
+  },
+  {
+    "name": "Patellar Reflex Assessment",
+    "region": "Lumbar"
+  },
+  {
+    "name": "ASAS Inflammatory Back Pain Criteria",
+    "region": "Lumbar"
+  },
+  {
+    "name": "Active Straight Leg Raise (ASLR)",
+    "region": "Lumbar"
+  },
+  {
+    "name": "DC/TMD Criterion for Myalgia",
+    "region": "TMJ"
+  },
+  {
+    "name": "DC/TMD Criterion for Arthralgia",
+    "region": "TMJ"
+  },
+  {
+    "name": "DC/TMD Criterion for Headache Attributed to TMD",
+    "region": "TMJ"
+  },
+  {
+    "name": "DC/TMD Criterion for Disc Displacement with Reduction",
+    "region": "TMJ"
+  },
+  {
+    "name": "DC/TMD Criterion for Disc Displacement without Reduction with Limited Opening",
+    "region": "TMJ"
+  },
+  {
+    "name": "DC/TMD Criterion for Degenerative Joint Disease (Crepitus)",
+    "region": "TMJ"
+  },
+  {
+    "name": "Olfactory Nerve (CN I) Examination",
+    "region": "Neurological"
+  },
+  {
+    "name": "Optic Nerve (CN II) Examination",
+    "region": "Neurological"
+  },
+  {
+    "name": "Oculomotor Nerve (CN III) Examination",
+    "region": "Neurological"
+  },
+  {
+    "name": "Trochlear Nerve (CN IV) Examination",
+    "region": "Neurological"
+  },
+  {
+    "name": "Trigeminal Nerve (CN V) Examination",
+    "region": "Neurological"
+  },
+  {
+    "name": "Abducens Nerve (CN VI) Examination",
+    "region": "Neurological"
+  },
+  {
+    "name": "Facial Nerve (CN VII) Examination",
+    "region": "Neurological"
+  },
+  {
+    "name": "Vestibulocochlear Nerve (CN VIII) Examination",
+    "region": "Neurological"
+  },
+  {
+    "name": "Glossopharyngeal and Vagus Nerves (CN IX–X) Examination",
+    "region": "Neurological"
+  },
+  {
+    "name": "Accessory Nerve (CN XI) Examination",
+    "region": "Neurological"
+  },
+  {
+    "name": "Hypoglossal Nerve (CN XII) Examination",
+    "region": "Neurological"
+  },
+  {
+    "name": "Pronator Drift (Upper Limb Barré Test)",
+    "region": "Neurological"
+  },
+  {
+    "name": "Rapid Finger Tapping",
+    "region": "Neurological"
+  },
+  {
+    "name": "Finger-to-Nose Test",
+    "region": "Neurological"
+  },
+  {
+    "name": "Heel-to-Knee Test",
+    "region": "Neurological"
+  },
+  {
+    "name": "Rapid Alternating Movements (Diadochokinesia)",
+    "region": "Neurological"
+  },
+  {
+    "name": "Timed Up and Go (TUG)",
+    "region": "Functional & Balance"
+  },
+  {
+    "name": "Four-Stage Balance Test",
+    "region": "Functional & Balance"
+  },
+  {
+    "name": "Four-Metre Gait Speed Test",
+    "region": "Functional & Balance"
+  },
+  {
+    "name": "Short Physical Performance Battery (SPPB)",
+    "region": "Functional & Balance"
+  },
+  {
+    "name": "30-Second Chair Stand Test",
+    "region": "Functional & Balance"
+  },
+  {
+    "name": "Five-Times Sit-to-Stand Test",
+    "region": "Functional & Balance"
+  }
+];
+const existingNames = new Set(tests.map(t => t.name.toLowerCase()));
+for (const item of expandedCatalog) {
+  if (existingNames.has(item.name.toLowerCase())) continue;
+  tests.push({
+    ...item,
+    purpose: "Explore this examination as part of a region-based physiotherapy assessment.",
+    patient: "Position the patient comfortably and explain the purpose of the assessment before starting.",
+    therapist: "Position yourself to observe and guide the movement safely, maintaining appropriate patient support.",
+    steps: ["Review the patient's history, symptoms and relevant precautions.","Explain the procedure and obtain consent.","Perform only the clinically appropriate technique under qualified supervision.","Compare sides when appropriate and document symptoms and findings."],
+    positive: "Interpret the response using the test's validated criteria; do not infer a diagnosis from this catalogue entry alone.",
+    meaning: "This catalogue entry identifies the test and its anatomical region. Confirm the standardized procedure, diagnostic accuracy and interpretation using an authoritative clinical reference before clinical use.",
+    caution: "Do not perform if contraindications, suspected fracture, instability, red flags or severe irritability are present. Refer when clinically indicated.",
+    catalogOnly: true,
+  } as Test);
+  existingNames.add(item.name.toLowerCase());
+}
+
 const regions = ["All", ...Array.from(new Set(tests.map(t=>t.region)))];
 
 type PositionGuide = {label:string;status:string;patient:string;therapist:string;steps:string[]};
@@ -158,6 +1055,8 @@ function Page() {
         <div className="flex items-start justify-between gap-3"><div><h2 className="text-lg font-bold">{t.name}</h2><p className="mt-1 text-sm text-muted-foreground">{t.purpose}</p></div><Tag>{t.region}</Tag></div>
         <button type="button" aria-expanded={opened===t.name} onClick={()=>setOpened(opened===t.name?null:t.name)} className="mt-5 w-full rounded-lg bg-primary px-4 py-3 text-left text-sm font-semibold text-primary-foreground">{opened===t.name?"− Close detailed guide":"+ Open detailed guide"}</button>
         {opened===t.name&&<div className="mt-5 space-y-4 text-sm leading-6">
+          {t.catalogOnly && <div className="rounded-lg border border-warning/30 bg-warning-soft p-3"><h3 className="font-bold">Protocol verification required</h3><p>This test is included in the expanded catalogue. Its full standardized technique, patient and therapist hand placement, interpretation and evidence references are being reviewed before publication. Do not use this summary as a clinical protocol.</p></div>}
+          {!t.catalogOnly && <>
           {t.region === "Neurodynamic" && <NeurodynamicPositions name={t.name}/>}
           {t.region !== "Neurodynamic" && <div><h3 className="font-bold text-primary">Patient position</h3><p>{t.patient}</p></div>}
           {t.region !== "Neurodynamic" && <div><h3 className="font-bold text-primary">Physiotherapist position and hand placement</h3><p>{t.therapist}</p></div>}
@@ -165,6 +1064,7 @@ function Page() {
           <div><h3 className="font-bold text-primary">Positive finding</h3><p>{t.positive}</p></div>
           <div><h3 className="font-bold text-primary">Clinical interpretation</h3><p>{t.meaning}</p></div>
           <div className="rounded-lg border border-warning/30 bg-warning-soft p-3"><h3 className="font-bold">Safety / precautions</h3><p>{t.caution}</p></div>
+          </>}
         </div>}
       </Card>)}</div>
       <section className="mt-12 border-t pt-8"><h2 className="text-2xl font-bold">Muscle Movement & Manual Muscle Testing (MSK)</h2><p className="mt-2 text-sm text-muted-foreground">Regional upper- and lower-limb muscle testing is part of the DPT kinesiology curriculum. These practical examples describe movement, prime movers, patient position and safe resistance. They are not diagnostic special tests.</p><div className="my-5 flex flex-wrap gap-2">{["All",...Array.from(new Set(muscleMovements.map(m=>m.region)))].map(r=><button key={r} type="button" onClick={()=>{setMuscleRegion(r);setOpenedMuscle(null)}} className={`rounded-full px-4 py-2 text-sm font-medium ${muscleRegion===r?"bg-primary text-primary-foreground":"bg-secondary hover:bg-primary-soft"}`}>{r}</button>)}</div><div className="grid gap-3 md:grid-cols-2">{muscleMovements.filter(m=>muscleRegion==="All"||m.region===muscleRegion).map(m=><Card key={m.region+m.movement} className="!rounded-xl"><h3 className="font-bold">{m.movement}</h3><p className="mt-1 text-xs text-muted-foreground">{m.region}</p><p className="mt-2 text-sm"><strong>Primary muscles:</strong> {m.muscles}</p><button type="button" className="mt-3 text-sm font-semibold text-primary" aria-expanded={openedMuscle===m.region+m.movement} onClick={()=>setOpenedMuscle(openedMuscle===m.region+m.movement?null:m.region+m.movement)}>{openedMuscle===m.region+m.movement?"− Hide testing method":"+ View testing method"}</button>{openedMuscle===m.region+m.movement&&<div className="mt-3 space-y-2 text-sm"><p><strong>Patient movement:</strong> {m.position}</p><p><strong>Resistance:</strong> {m.resistance}</p><p className="text-muted-foreground">Use standardized MMT grading (0–5) as appropriate; consider pain, precautions and compensations. Test under clinical supervision.</p></div>}</Card>)}</div></section>
