@@ -1990,11 +1990,11 @@ const hipProtocols: Record<string, Partial<Test>> = {
     "therapist": "Stand beside the tested hip and support the thigh and knee.",
     "steps": [
       "Flex the hip to approximately 90°; gently adduct and internally rotate within tolerance.",
-      "Ask whether familiar groin/anterior hip pain is reproduced; compare sides if appropriate.",
-      "Familiar groin pain during the maneuver.",
-      "May support intra-articular hip-related pain/FAI presentation but is not diagnostic of a specific lesion."
+      "Ask whether familiar groin/anterior hip pain is reproduced; compare sides if appropriate."
     ],
-    "positive": "Avoid forceful end-range movement, especially after trauma or with severe irritability."
+    "positive": "Familiar groin pain during the maneuver.",
+    "meaning": "May support intra-articular hip-related pain/FAI presentation but is not diagnostic of a specific lesion.",
+    "caution": "Avoid forceful end-range movement, especially after trauma or with severe irritability."
   },
   "FABER Test (Patrick Test)": {
     "purpose": "Assesses hip/SI-region symptom response and range in flexion, abduction and external rotation.",
@@ -2002,11 +2002,11 @@ const hipProtocols: Record<string, Partial<Test>> = {
     "therapist": "Stand beside the patient; stabilize the opposite pelvis/ASIS and support the tested knee.",
     "steps": [
       "Move the hip gently into flexion, abduction and external rotation.",
-      "Apply only light downward pressure at the knee if tolerated; ask where symptoms occur.",
-      "Familiar groin pain may indicate hip involvement; posterior pelvic pain may suggest SI-region contribution; restricted range is also recorded.",
-      "Pain location and range help guide differential assessment but do not identify a single diagnosis."
+      "Apply only light downward pressure at the knee if tolerated; ask where symptoms occur."
     ],
-    "positive": "Do not push the knee down or perform with suspected fracture, acute trauma or severe pain."
+    "positive": "Familiar groin pain may indicate hip involvement; posterior pelvic pain may suggest SI-region contribution; restricted range is also recorded.",
+    "meaning": "Pain location and range help guide differential assessment but do not identify a single diagnosis.",
+    "caution": "Do not push the knee down or perform with suspected fracture, acute trauma or severe pain."
   },
   "Painful Maximal Squat": {
     "purpose": "Observes hip/groin pain during a functional loaded squat.",
@@ -2014,11 +2014,11 @@ const hipProtocols: Record<string, Partial<Test>> = {
     "therapist": "Stand nearby to guard balance and observe lower-limb alignment.",
     "steps": [
       "Ask the patient to squat to their comfortable depth and return to standing.",
-      "Record pain location, depth, movement quality and any compensations.",
-      "Reproduction of familiar hip/groin pain during squat.",
-      "A functional symptom provocation finding; nonspecific for FAI or other hip pathology."
+      "Record pain location, depth, movement quality and any compensations."
     ],
-    "positive": "Stop for sharp pain, instability, dizziness or unsafe balance."
+    "positive": "Reproduction of familiar hip/groin pain during squat.",
+    "meaning": "A functional symptom provocation finding; nonspecific for FAI or other hip pathology.",
+    "caution": "Stop for sharp pain, instability, dizziness or unsafe balance."
   },
   "Toe-In Walking Test": {
     "purpose": "Observes symptom and movement response during walking with a toe-in foot progression angle.",
@@ -2026,11 +2026,11 @@ const hipProtocols: Record<string, Partial<Test>> = {
     "therapist": "Walk beside the patient to guard and observe.",
     "steps": [
       "Ask the patient to walk a short distance with feet gently turned inward, only if safe.",
-      "Observe symptoms, gait changes and tolerance; compare with usual walking.",
-      "Reproduction of familiar hip/groin symptoms or altered tolerance.",
-      "A supplementary functional observation, not a standalone diagnostic test."
+      "Observe symptoms, gait changes and tolerance; compare with usual walking."
     ],
-    "positive": "Do not force excessive hip rotation or use if balance is unsafe."
+    "positive": "Reproduction of familiar hip/groin symptoms or altered tolerance.",
+    "meaning": "A supplementary functional observation, not a standalone diagnostic test.",
+    "caution": "Do not force excessive hip rotation or use if balance is unsafe."
   },
   "Stinchfield Test": {
     "purpose": "Assesses hip-region pain and strength during resisted straight-leg hip flexion.",
@@ -2038,11 +2038,11 @@ const hipProtocols: Record<string, Partial<Test>> = {
     "therapist": "Stand beside the tested leg and apply resistance at the distal thigh/ankle as appropriate.",
     "steps": [
       "Ask the patient to raise the straight leg approximately 20°–30°.",
-      "Apply gentle downward resistance while the patient maintains hip flexion.",
-      "Familiar groin/anterior hip pain or weakness.",
-      "May indicate hip joint or hip flexor-related symptoms; it is nonspecific."
+      "Apply gentle downward resistance while the patient maintains hip flexion."
     ],
-    "positive": "Avoid resistance with suspected fracture, acute injury or severe pain."
+    "positive": "Familiar groin/anterior hip pain or weakness.",
+    "meaning": "May indicate hip joint or hip flexor-related symptoms; it is nonspecific.",
+    "caution": "Avoid resistance with suspected fracture, acute injury or severe pain."
   },
   "Log Roll Test": {
     "purpose": "Assesses passive hip rotation and possible irritability/laxity of the hip joint.",
@@ -2050,11 +2050,11 @@ const hipProtocols: Record<string, Partial<Test>> = {
     "therapist": "Stand beside the leg and hold the distal thigh/ankle to rotate the limb as a unit.",
     "steps": [
       "Gently roll the entire leg inward and outward without flexing the hip.",
-      "Compare range, end-feel, pain and excessive rotation with the other side.",
-      "Pain, marked restriction or excessive rotation compared with the opposite side.",
-      "Provides information about hip joint irritability and capsular/laxity characteristics; not diagnostic alone."
+      "Compare range, end-feel, pain and excessive rotation with the other side."
     ],
-    "positive": "Use minimal force; avoid with suspected fracture or acute trauma."
+    "positive": "Pain, marked restriction or excessive rotation compared with the opposite side.",
+    "meaning": "Provides information about hip joint irritability and capsular/laxity characteristics; not diagnostic alone.",
+    "caution": "Use minimal force; avoid with suspected fracture or acute trauma."
   },
   "Scour (Quadrant) Test": {
     "purpose": "Loads the hip joint through a controlled arc to assess symptom response.",
@@ -2062,11 +2062,11 @@ const hipProtocols: Record<string, Partial<Test>> = {
     "therapist": "Stand beside the hip and support the knee and ankle.",
     "steps": [
       "Apply gentle axial compression through the femur toward the acetabulum.",
-      "Move the hip slowly through a small arc of flexion, adduction/abduction and rotation.",
-      "Familiar groin pain, catching or restricted movement during loading.",
-      "May suggest intra-articular hip involvement but is nonspecific."
+      "Move the hip slowly through a small arc of flexion, adduction/abduction and rotation."
     ],
-    "positive": "Do not compress or move forcefully; avoid after trauma or suspected fracture."
+    "positive": "Familiar groin pain, catching or restricted movement during loading.",
+    "meaning": "May suggest intra-articular hip involvement but is nonspecific.",
+    "caution": "Do not compress or move forcefully; avoid after trauma or suspected fracture."
   },
   "Active Hip Flexion Test": {
     "purpose": "Assesses active hip flexion range, strength and symptom response.",
@@ -2074,11 +2074,11 @@ const hipProtocols: Record<string, Partial<Test>> = {
     "therapist": "Stand beside the tested leg and observe pelvis and trunk.",
     "steps": [
       "Ask the patient to lift the knee toward the chest without assistance.",
-      "Observe range, pain, weakness and pelvic compensation.",
-      "Pain, weakness or reduced active range compared with expected or opposite side.",
-      "A general movement/strength finding, not a specific special test."
+      "Observe range, pain, weakness and pelvic compensation."
     ],
-    "positive": "Stop if sharp pain or neurological symptoms occur."
+    "positive": "Pain, weakness or reduced active range compared with expected or opposite side.",
+    "meaning": "A general movement/strength finding, not a specific special test.",
+    "caution": "Stop if sharp pain or neurological symptoms occur."
   },
   "Painful Active Hip Extension": {
     "purpose": "Assesses symptom response during active hip extension.",
@@ -2086,11 +2086,11 @@ const hipProtocols: Record<string, Partial<Test>> = {
     "therapist": "Stand beside the patient and observe lumbar/pelvic substitution.",
     "steps": [
       "Ask the patient to move the tested leg backward within comfortable range.",
-      "Observe pain location, range and compensatory lumbar extension.",
-      "Familiar hip or groin pain during active extension.",
-      "Nonspecific movement finding; correlate with other hip and lumbar assessment."
+      "Observe pain location, range and compensatory lumbar extension."
     ],
-    "positive": "Avoid forced extension and stop if pain is severe."
+    "positive": "Familiar hip or groin pain during active extension.",
+    "meaning": "Nonspecific movement finding; correlate with other hip and lumbar assessment.",
+    "caution": "Avoid forced extension and stop if pain is severe."
   },
   "Passive Hip Internal Rotation": {
     "purpose": "Measures passive hip internal rotation range and symptom response.",
@@ -2098,11 +2098,11 @@ const hipProtocols: Record<string, Partial<Test>> = {
     "therapist": "Stand beside the hip, stabilize the pelvis and guide the lower leg outward to internally rotate the hip.",
     "steps": [
       "Move slowly through available range without pelvic rotation.",
-      "Record range, end-feel and pain; compare sides.",
-      "Restricted or painful internal rotation compared with the other side.",
-      "May be associated with hip joint pathology but is not diagnostic alone."
+      "Record range, end-feel and pain; compare sides."
     ],
-    "positive": "Do not force end range or test aggressively after trauma."
+    "positive": "Restricted or painful internal rotation compared with the other side.",
+    "meaning": "May be associated with hip joint pathology but is not diagnostic alone.",
+    "caution": "Do not force end range or test aggressively after trauma."
   },
   "Squat for Posterior Hip Pain": {
     "purpose": "Observes posterior hip pain during a functional squat.",
@@ -2110,11 +2110,11 @@ const hipProtocols: Record<string, Partial<Test>> = {
     "therapist": "Stand nearby to guard and observe trunk/hip movement.",
     "steps": [
       "Ask the patient to squat to a comfortable depth and return.",
-      "Record posterior hip pain location, depth and movement strategy.",
-      "Reproduction of familiar posterior hip pain.",
-      "Nonspecific functional finding; consider hip, lumbar and pelvic sources."
+      "Record posterior hip pain location, depth and movement strategy."
     ],
-    "positive": "Stop for sharp pain or unsafe movement."
+    "positive": "Reproduction of familiar posterior hip pain.",
+    "meaning": "Nonspecific functional finding; consider hip, lumbar and pelvic sources.",
+    "caution": "Stop for sharp pain or unsafe movement."
   },
   "Groin Pain with Passive Abduction/Adduction": {
     "purpose": "Assesses passive hip movement and groin symptom response.",
@@ -2122,11 +2122,11 @@ const hipProtocols: Record<string, Partial<Test>> = {
     "therapist": "Stand beside the tested leg and support the thigh/ankle.",
     "steps": [
       "Move the hip gently into abduction and then adduction within available range.",
-      "Ask whether familiar groin pain occurs and compare sides.",
-      "Reproduction of familiar groin pain or marked restriction.",
-      "A nonspecific joint/movement finding; interpret with history and other tests."
+      "Ask whether familiar groin pain occurs and compare sides."
     ],
-    "positive": "Avoid forceful range in acute injury or suspected fracture."
+    "positive": "Reproduction of familiar groin pain or marked restriction.",
+    "meaning": "A nonspecific joint/movement finding; interpret with history and other tests.",
+    "caution": "Avoid forceful range in acute injury or suspected fracture."
   },
   "Passive Hip Adduction": {
     "purpose": "Assesses passive hip adduction range and symptom response.",
@@ -2134,11 +2134,11 @@ const hipProtocols: Record<string, Partial<Test>> = {
     "therapist": "Stand beside the patient and support the tested leg.",
     "steps": [
       "Move the leg gently across midline while keeping pelvis level.",
-      "Record range, pain and end-feel.",
-      "Restricted or painful adduction relative to the other side.",
-      "General mobility finding; not a standalone diagnosis."
+      "Record range, pain and end-feel."
     ],
-    "positive": "Do not force across midline if pain or instability occurs."
+    "positive": "Restricted or painful adduction relative to the other side.",
+    "meaning": "General mobility finding; not a standalone diagnosis.",
+    "caution": "Do not force across midline if pain or instability occurs."
   },
   "Hip Abductor Strength Test": {
     "purpose": "Assesses hip abductor strength, particularly gluteus medius/minimus function.",
@@ -2146,11 +2146,11 @@ const hipProtocols: Record<string, Partial<Test>> = {
     "therapist": "Stand behind the patient, stabilize pelvis and apply resistance at distal thigh/ankle.",
     "steps": [
       "Ask the patient to lift the upper leg upward without rolling pelvis or flexing hip.",
-      "Apply gradual downward resistance and grade strength using standardized MMT.",
-      "Weakness, pain or pelvic/trunk substitution.",
-      "May reflect abductor weakness, pain inhibition or neurological impairment."
+      "Apply gradual downward resistance and grade strength using standardized MMT."
     ],
-    "positive": "Avoid painful resistance and ensure the pelvis is stabilized."
+    "positive": "Weakness, pain or pelvic/trunk substitution.",
+    "meaning": "May reflect abductor weakness, pain inhibition or neurological impairment.",
+    "caution": "Avoid painful resistance and ensure the pelvis is stabilized."
   },
   "30-Second Single-Leg Stance": {
     "purpose": "Assesses single-leg balance and lateral hip pain provocation.",
@@ -2158,11 +2158,11 @@ const hipProtocols: Record<string, Partial<Test>> = {
     "therapist": "Stand close enough to guard without assisting unless needed.",
     "steps": [
       "Ask the patient to stand on the tested leg for up to 30 seconds.",
-      "Observe pelvic drop, trunk lean, balance loss and symptom location.",
-      "Pain over the greater trochanter or inability to maintain stance as defined by the protocol.",
-      "May support gluteal tendinopathy when lateral hip pain is reproduced; balance alone is nonspecific."
+      "Observe pelvic drop, trunk lean, balance loss and symptom location."
     ],
-    "positive": "Guard against falls; stop if balance is unsafe."
+    "positive": "Pain over the greater trochanter or inability to maintain stance as defined by the protocol.",
+    "meaning": "May support gluteal tendinopathy when lateral hip pain is reproduced; balance alone is nonspecific.",
+    "caution": "Guard against falls; stop if balance is unsafe."
   },
   "Greater Trochanter Tenderness": {
     "purpose": "Assesses focal tenderness over the greater trochanter/lateral hip.",
@@ -2170,11 +2170,11 @@ const hipProtocols: Record<string, Partial<Test>> = {
     "therapist": "Identify greater trochanter and palpate gently around its lateral/posterior facets.",
     "steps": [
       "Explain palpation and ask patient to identify familiar pain.",
-      "Use light, consistent pressure and compare sides.",
-      "Focal tenderness reproducing familiar lateral hip pain.",
-      "May support greater trochanteric pain syndrome but is not specific for tendon tear."
+      "Use light, consistent pressure and compare sides."
     ],
-    "positive": "Avoid heavy pressure and do not palpate over acute injury."
+    "positive": "Focal tenderness reproducing familiar lateral hip pain.",
+    "meaning": "May support greater trochanteric pain syndrome but is not specific for tendon tear.",
+    "caution": "Avoid heavy pressure and do not palpate over acute injury."
   },
   "Trendelenburg Sign": {
     "purpose": "Observes pelvic control during single-leg stance, reflecting hip abductor function.",
@@ -2182,11 +2182,11 @@ const hipProtocols: Record<string, Partial<Test>> = {
     "therapist": "Stand behind the patient and observe iliac crest/pelvis.",
     "steps": [
       "Ask the patient to lift one foot and stand on the tested leg for several seconds.",
-      "Observe whether the unsupported side of the pelvis drops or the trunk compensates.",
-      "Contralateral pelvic drop during stance, or marked compensatory trunk lean.",
-      "May indicate hip abductor weakness or pain; neurological and balance causes should be considered."
+      "Observe whether the unsupported side of the pelvis drops or the trunk compensates."
     ],
-    "positive": "Guard closely and stop if balance is unsafe."
+    "positive": "Contralateral pelvic drop during stance, or marked compensatory trunk lean.",
+    "meaning": "May indicate hip abductor weakness or pain; neurological and balance causes should be considered.",
+    "caution": "Guard closely and stop if balance is unsafe."
   },
   "Active Piriformis Test": {
     "purpose": "Provokes deep gluteal symptoms during resisted hip abduction and external rotation.",
@@ -2194,11 +2194,11 @@ const hipProtocols: Record<string, Partial<Test>> = {
     "therapist": "Stand behind and stabilize pelvis while applying resistance at the knee/ankle.",
     "steps": [
       "Ask the patient to abduct and externally rotate the hip against gentle resistance.",
-      "Palpate/monitor deep gluteal region and ask about familiar symptoms.",
-      "Reproduction of familiar buttock/deep gluteal pain.",
-      "May contribute to assessment of deep gluteal syndrome; not diagnostic alone."
+      "Palpate/monitor deep gluteal region and ask about familiar symptoms."
     ],
-    "positive": "Use gentle resistance; consider lumbar and neural causes."
+    "positive": "Reproduction of familiar buttock/deep gluteal pain.",
+    "meaning": "May contribute to assessment of deep gluteal syndrome; not diagnostic alone.",
+    "caution": "Use gentle resistance; consider lumbar and neural causes."
   },
   "Seated Piriformis Stretch Test": {
     "purpose": "Assesses deep gluteal symptom response during a seated piriformis stretch position.",
@@ -2206,11 +2206,11 @@ const hipProtocols: Record<string, Partial<Test>> = {
     "therapist": "Stand beside the patient and support the limb and trunk.",
     "steps": [
       "Guide the tested knee across the body while controlling hip flexion and internal rotation.",
-      "Ask whether familiar buttock pain or radiating symptoms are reproduced.",
-      "Familiar deep buttock pain, with or without radiating symptoms.",
-      "May support deep gluteal involvement but can also load other hip structures and neural tissues."
+      "Ask whether familiar buttock pain or radiating symptoms are reproduced."
     ],
-    "positive": "Do not force the stretch; stop with significant radiating pain or neurological symptoms."
+    "positive": "Familiar deep buttock pain, with or without radiating symptoms.",
+    "meaning": "May support deep gluteal involvement but can also load other hip structures and neural tissues.",
+    "caution": "Do not force the stretch; stop with significant radiating pain or neurological symptoms."
   },
   "Long Stride Walking Test": {
     "purpose": "Assesses posterior hip pain during longer-stride walking, sometimes used in suspected ischiofemoral impingement.",
@@ -2218,11 +2218,11 @@ const hipProtocols: Record<string, Partial<Test>> = {
     "therapist": "Walk beside the patient and observe stride and pelvic control.",
     "steps": [
       "Ask the patient to walk with slightly longer steps for a short distance, if safe.",
-      "Record pain location and compare with usual stride walking.",
-      "Reproduction of familiar deep posterior hip pain with longer stride.",
-      "May support ischiofemoral-related symptoms but is not specific."
+      "Record pain location and compare with usual stride walking."
     ],
-    "positive": "Do not exaggerate stride or continue through sharp pain."
+    "positive": "Reproduction of familiar deep posterior hip pain with longer stride.",
+    "meaning": "May support ischiofemoral-related symptoms but is not specific.",
+    "caution": "Do not exaggerate stride or continue through sharp pain."
   },
   "Ischiofemoral Impingement Test": {
     "purpose": "Provokes posterior hip pain by combining hip extension, adduction and external rotation.",
@@ -2230,11 +2230,11 @@ const hipProtocols: Record<string, Partial<Test>> = {
     "therapist": "Support the tested leg and stabilize pelvis.",
     "steps": [
       "Move hip gently toward extension, adduction and external rotation within tolerance.",
-      "Ask whether familiar deep buttock/posterior hip pain occurs and compare with a modified position.",
-      "Reproduction of familiar deep posterior hip pain in the provocative position.",
-      "May support ischiofemoral impingement when combined with history/imaging; not diagnostic alone."
+      "Ask whether familiar deep buttock/posterior hip pain occurs and compare with a modified position."
     ],
-    "positive": "Avoid forceful end-range movement and stop if pain is severe."
+    "positive": "Reproduction of familiar deep posterior hip pain in the provocative position.",
+    "meaning": "May support ischiofemoral impingement when combined with history/imaging; not diagnostic alone.",
+    "caution": "Avoid forceful end-range movement and stop if pain is severe."
   },
   "AB-HEER Test": {
     "purpose": "Assesses anterior hip microinstability by placing the hip in abduction, extension and external rotation.",
@@ -2242,11 +2242,11 @@ const hipProtocols: Record<string, Partial<Test>> = {
     "therapist": "Stand beside the tested hip and support the thigh and lower leg.",
     "steps": [
       "Move the hip into abduction, extension and external rotation in a controlled manner.",
-      "Ask about apprehension, pain or a sense of giving way; stop at symptom onset.",
-      "Familiar anterior hip pain or apprehension/instability sensation.",
-      "May support hip microinstability in selected patients; requires specialist context."
+      "Ask about apprehension, pain or a sense of giving way; stop at symptom onset."
     ],
-    "positive": "Do not perform forcefully or in acute injury, suspected dislocation or marked irritability."
+    "positive": "Familiar anterior hip pain or apprehension/instability sensation.",
+    "meaning": "May support hip microinstability in selected patients; requires specialist context.",
+    "caution": "Do not perform forcefully or in acute injury, suspected dislocation or marked irritability."
   },
   "Prone Hip Instability Test": {
     "purpose": "Assesses hip symptom response in prone with the hip extended and externally rotated; terminology/protocol varies.",
@@ -2254,11 +2254,11 @@ const hipProtocols: Record<string, Partial<Test>> = {
     "therapist": "Stand beside the patient and support the lower leg/ankle.",
     "steps": [
       "Gently position the hip in extension and external rotation as described by the standardized method used.",
-      "Ask about familiar anterior hip pain or apprehension and compare with neutral position.",
-      "Reproduction of familiar instability-related pain/apprehension.",
-      "Evidence and naming of this maneuver vary; verify the exact protocol before clinical use."
+      "Ask about familiar anterior hip pain or apprehension and compare with neutral position."
     ],
-    "positive": "Avoid end-range stress and do not perform after acute trauma or suspected instability."
+    "positive": "Reproduction of familiar instability-related pain/apprehension.",
+    "meaning": "Evidence and naming of this maneuver vary; verify the exact protocol before clinical use.",
+    "caution": "Avoid end-range stress and do not perform after acute trauma or suspected instability."
   },
   "HEER Test": {
     "purpose": "Assesses anterior hip microinstability using hip extension, external rotation and abduction.",
@@ -2266,11 +2266,11 @@ const hipProtocols: Record<string, Partial<Test>> = {
     "therapist": "Stand beside the tested hip and control the thigh and lower leg.",
     "steps": [
       "Guide the hip into extension, external rotation and abduction slowly.",
-      "Ask whether familiar anterior hip pain or apprehension occurs.",
-      "Reproduction of familiar anterior hip pain/apprehension.",
-      "May support hip microinstability when combined with history and other findings."
+      "Ask whether familiar anterior hip pain or apprehension occurs."
     ],
-    "positive": "Avoid forceful end-range movement, especially with acute injury or severe pain."
+    "positive": "Reproduction of familiar anterior hip pain/apprehension.",
+    "meaning": "May support hip microinstability when combined with history and other findings.",
+    "caution": "Avoid forceful end-range movement, especially with acute injury or severe pain."
   },
   "Patellar-Pubic Percussion Test": {
     "purpose": "A described screening maneuver for possible hip fracture; it is not a substitute for imaging or urgent assessment.",
@@ -2278,11 +2278,11 @@ const hipProtocols: Record<string, Partial<Test>> = {
     "therapist": "Perform only if trained; use a reflex hammer and compare sides using a standardized protocol.",
     "steps": [
       "Apply a gentle tap over the patella and listen/feel for transmitted sound at the pubic symphysis as taught in the reference protocol.",
-      "Do not repeat forcefully; interpret only with trauma history, pain and inability to bear weight.",
-      "An altered or absent transmitted sound may be considered suspicious in the described method but has limited standalone reliability.",
-      "If fracture is suspected, arrange urgent medical assessment and imaging regardless of this test."
+      "Do not repeat forcefully; interpret only with trauma history, pain and inability to bear weight."
     ],
-    "positive": "Do not perform provocative percussion where fracture is suspected if it may increase pain; prioritize referral."
+    "positive": "An altered or absent transmitted sound may be considered suspicious in the described method but has limited standalone reliability.",
+    "meaning": "If fracture is suspected, arrange urgent medical assessment and imaging regardless of this test.",
+    "caution": "Do not perform provocative percussion where fracture is suspected if it may increase pain; prioritize referral."
   }
 };
 for (const t of tests) { if (t.region === "Hip" && hipProtocols[t.name]) Object.assign(t, hipProtocols[t.name], {catalogOnly:false}); }
