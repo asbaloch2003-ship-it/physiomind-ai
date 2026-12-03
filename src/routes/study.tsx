@@ -62,7 +62,7 @@ function Page() {
             <h3 className="mt-2 font-semibold">{material.viva}</h3>
             <button className="mt-4 rounded-lg border px-4 py-2 text-sm font-semibold hover:bg-secondary" onClick={() => setShowAnswer(v => !v)}>{showAnswer ? "Hide revision hint" : "Reveal revision hint"}</button>
             {showAnswer && <p className="mt-4 rounded-lg bg-success-soft p-4 text-sm leading-7"><CheckCircle2 className="mr-2 inline h-4 w-4 text-success" />{material.note}</p>}
-            <div className="mt-5 flex flex-wrap gap-3 text-sm"><Link className="font-semibold text-primary underline" to="/quizzes" search={{semester:String(course.semester),course:course.id}}>Practice BCQ</Link><Link className="font-semibold text-primary underline" to="/notes" search={{semester:String(course.semester),course:course.id}}>Read notes</Link></div>
+            <div className="mt-5 flex flex-wrap gap-3 text-sm"><Link className="font-semibold text-primary underline" to="/quizzes" search={{semester:String(course.semester),course:course.id}}>Practice BCQ</Link><Link className="font-semibold text-primary underline" to="/notes" search={{semester:String(course.semester),course:course.id,topic:activeTopic||course.name,mode:"short"}}>Short / Important Notes</Link><Link className="font-semibold text-primary underline" to="/notes" search={{semester:String(course.semester),course:course.id,topic:activeTopic||course.name,mode:"detailed"}}>Explained in Detail</Link></div>
           </Card>}
         </div>
       </div>}
