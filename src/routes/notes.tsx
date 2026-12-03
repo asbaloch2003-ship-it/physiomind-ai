@@ -106,33 +106,34 @@ function Page(){
   const search=Route.useSearch();
   const [semester,setSemester]=useState(search.semester??"1");
   const [subject,setSubject]=useState(search.course??"all");
+  const [mode,setMode]=useState<"short"|"detailed">(search.mode==="short"?"short":"detailed");
   const [custom,setCustom]=useState("");
-  const [topic,setTopic]=useState("");
+  const [topic,setTopic]=useState(search.topic??"");
   const [answer,setAnswer]=useState("");
   const [error,setError]=useState("");
   const [busy,setBusy]=useState(false);
   const [savedNotice,setSavedNotice]=useState("");
-  function savedKey(courseId:string, topicName:string) { return "physiosmart:notes:v1:"+courseId+":"+topicName.trim().toLowerCase(); }
-  function loadSaved(courseId:string, topicName:string) {
-    try { return localStorage.getItem(savedKey(courseId,topicName)); } catch { return null; }
+  function savedKey(courseId:string, topicName:string, noteMode: "short"|"detailed") { return "physiosmart:notes:v2:"+noteMode+":"+courseId+":"+topicName.trim().toLowerCase(); }
+  function loadSaved(courseId:string, topicName:string, noteMode: "short"|"detailed") {
+    try { return localStorage.getItem(savedKey(courseId,topicName,noteMode)); } catch { return null; }
   }
   const ask=useServerFn(askPhysioAI);
   const course=getCourse(subject);
   async function generate(t:string){
     if(!course||t.trim().length<3||busy)return;
     setSavedNotice("");setError("");setTopic(t);
-    const saved=loadSaved(course.id,t);
+    const saved=loadSaved(course.id,t,mode);
     if(saved){setAnswer(saved);setSavedNotice("Previously saved notes from this device. No new AI request needed.");return;}
     setBusy(true);setAnswer("");
     try{
       const nonClinical = /^(english-|pakistan-studies|computer$|islamic-studies$|sociology$|biostatistics-|research-methodology$|research-project$|professional-practice$)/.test(course.id);
       const application = nonClinical ? "Explain subject-specific applications and worked examples; do not include clinical relevance, patient cases or physiotherapy applications unless directly requested or genuinely part of the topic." : "Include clinical relevance and physiotherapy applications only when they naturally apply to the topic.";
-      const question="Create detailed, simple, comprehensive DPT study notes for semester "+course.semester+", subject "+course.name+", topic "+t+". Explain all important subtopics, concepts, classifications, processes, examples and exam points in depth, not just a definition. "+application+" For anatomical muscle topics, cover anatomical location, origin, insertion, nerve supply and actions for individual major muscles, grouping by region. For non-muscle topics, adapt headings and details to that subject. Include relevant revision points and exam-oriented self-check questions only when useful. Do not include viva or oral-exam questions unless the user explicitly asks for them. IMPORTANT OUTPUT FORMAT: Use SECTION: Heading on a separate line for each major section, SUBSECTION: Name for subtopics, ITEM: Detail for bullet items, and ordinary paragraphs for explanations. Each SECTION, SUBSECTION and ITEM must start on a NEW LINE. Do not use Markdown symbols (asterisks, hashes or backticks). Write professional textbook-style sections, not a wall of text. Do not invent sources.";
+      const question=mode==="short" ? "Create SHORT / IMPORTANT NOTES for a DPT student. Topic: "+t+". Subject: "+course.name+". Semester: "+course.semester+". Explain in very simple, student-friendly language. Keep it concise and focused on understanding and quick revision, not a deep textbook chapter. Start with a one- or two-sentence easy definition. Then include only the most important points, key terms and meanings, essential classifications or steps (if relevant), one simple example or analogy (if useful), and a small Quick Revision section. For a topic such as Normal Gait, explain what it is, the gait cycle, stance and swing phases, and the essential sub-phases in simple terms. Avoid unnecessary detail, advanced theory, long paragraphs and unrelated clinical applications. "+application+" Use SECTION: Heading and ITEM: bullet lines, each on its own new line. Do not use markdown symbols. Aim for a compact set of notes a student can revise in 2–4 minutes. Do not invent sources." : "Create detailed, simple, comprehensive DPT study notes for semester "+course.semester+", subject "+course.name+", topic "+t+". Explain all important subtopics, concepts, classifications, processes, examples and exam points in depth, not just a definition. "+application+" For anatomical muscle topics, cover anatomical location, origin, insertion, nerve supply and actions for individual major muscles, grouping by region. For non-muscle topics, adapt headings and details to that subject. Include relevant revision points and exam-oriented self-check questions only when useful. Do not include viva or oral-exam questions unless the user explicitly asks for them. IMPORTANT OUTPUT FORMAT: Use SECTION: Heading on a separate line for each major section, SUBSECTION: Name for subtopics, ITEM: Detail for bullet items, and ordinary paragraphs for explanations. Each SECTION, SUBSECTION and ITEM must start on a NEW LINE. Do not use Markdown symbols (asterisks, hashes or backticks). Write professional textbook-style sections, not a wall of text. Do not invent sources.";
       const result=await ask({data:{mode:"notes",question}});
       setAnswer(result.answer);
-      try { localStorage.setItem(savedKey(course.id,t),result.answer); } catch {}
+      try { localStorage.setItem(savedKey(course.id,t,mode),result.answer); } catch {}
     }catch(e){
-      const backup=loadSaved(course.id,t);
+      const backup=loadSaved(course.id,t,mode);
       if(backup){setAnswer(backup);setSavedNotice("AI is temporarily unavailable. Showing your saved notes.");}
       else setError(e instanceof Error?e.message:"Could not generate notes.");
     }
@@ -146,13 +147,14 @@ function Page(){
       {!course?<div className="grid gap-3 md:grid-cols-2 lg:grid-cols-3">{courses.filter(c=>semester==="all"||c.semester===Number(semester)).map(c=><button key={c.id} onClick={()=>setSubject(c.id)} className="rounded-xl border bg-card p-5 text-left hover:border-primary"><span className="text-xs text-primary">Semester {c.semester}</span><h2 className="mt-2 font-semibold">{c.name}</h2><span className="mt-3 block text-sm text-muted-foreground">Explore topics →</span></button>)}</div>:
       <div className="space-y-5">
         <Card><h2 className="text-xl font-bold">{course.name}</h2><p className="mt-2 text-sm text-muted-foreground">Select a topic from the expanded HEC 2016 course outline or enter a topic manually. The generated explanation is AI-assisted and should be checked against your textbooks.</p>
+          <div className="mt-5 rounded-xl border bg-secondary/30 p-4"><p className="text-sm font-semibold">Choose how you want to study</p><div className="mt-3 grid gap-2 sm:grid-cols-2"><button type="button" aria-pressed={mode==="short"} onClick={()=>{setMode("short");setAnswer("");setError("");setSavedNotice("");}} className={`rounded-lg border px-4 py-3 text-left ${mode==="short"?"border-primary bg-primary/10":"bg-background"}`}><span className="block font-semibold">Short / Important Notes</span><span className="mt-1 block text-xs text-muted-foreground">Easy definitions, key points and quick revision</span></button><button type="button" aria-pressed={mode==="detailed"} onClick={()=>{setMode("detailed");setAnswer("");setError("");setSavedNotice("");}} className={`rounded-lg border px-4 py-3 text-left ${mode==="detailed"?"border-primary bg-primary/10":"bg-background"}`}><span className="block font-semibold">Explained in Detail</span><span className="mt-1 block text-xs text-muted-foreground">Full explanations, concepts, examples and applications</span></button></div></div>
           <div className="mt-5 max-h-[650px] overflow-y-auto pr-1"><TopicOutline key={course.id} courseId={course.id} selected={topic} disabled={busy} onSelect={generate} /></div>
-          <div className="mt-5 flex flex-wrap gap-2"><input aria-label="Topic name" className="h-11 min-w-48 flex-1 rounded-lg border bg-background px-3 text-sm" placeholder="Or type another topic…" value={custom} onChange={e=>setCustom(e.target.value)} maxLength={150}/><Button disabled={busy||custom.trim().length<3} onClick={()=>generate(custom)}>{busy?"Generating…":"Generate AI notes"}</Button></div>
+          <div className="mt-5 flex flex-wrap gap-2"><input aria-label="Topic name" className="h-11 min-w-48 flex-1 rounded-lg border bg-background px-3 text-sm" placeholder="Or type another topic…" value={custom} onChange={e=>setCustom(e.target.value)} maxLength={150}/><Button disabled={busy||custom.trim().length<3} onClick={()=>generate(custom)}>{busy?"Generating…":mode==="short"?"Generate Short Notes":"Generate Detailed Notes"}</Button></div>
         </Card>
         {busy&&<p role="status">Preparing your notes…</p>}
         {savedNotice&&<p role="status" className="rounded-lg border border-primary/30 bg-primary/5 p-3 text-sm">{savedNotice}</p>}
         {error&&<p role="alert" className="rounded-lg border border-destructive p-4 text-destructive">{error}</p>}
-        {answer&&<div className="notes-print-content"><Card><header className="mb-7 rounded-xl border border-slate-200 bg-slate-50 px-5 py-6"><p className="mb-2 text-xs font-bold uppercase tracking-widest text-blue-700">PhysioSmart AI · Study Notes</p><h2 className="text-2xl font-bold tracking-tight text-slate-950">{topic}</h2><p className="mt-2 text-sm text-slate-600">{course.name} · Semester {course.semester}</p></header><NotesText value={answer}/><div className="notes-print-actions mt-5 flex gap-2 border-t pt-4"><Button variant="outline" onClick={()=>navigator.clipboard?.writeText(answer)}>Copy Text</Button><Button variant="outline" onClick={()=>window.print()}>Save as PDF</Button></div><p className="mt-3 text-xs text-muted-foreground">AI-generated study notes; verify important facts with textbooks and instructors.</p></Card></div>}
+        {answer&&<div className="notes-print-content"><Card><header className="mb-7 rounded-xl border border-slate-200 bg-slate-50 px-5 py-6"><p className="mb-2 text-xs font-bold uppercase tracking-widest text-blue-700">PhysioSmart AI · {mode==="short"?"Short / Important Notes":"Detailed Study Notes"}</p><h2 className="text-2xl font-bold tracking-tight text-slate-950">{topic}</h2><p className="mt-2 text-sm text-slate-600">{course.name} · Semester {course.semester}</p></header><NotesText value={answer}/><div className="notes-print-actions mt-5 flex gap-2 border-t pt-4"><Button variant="outline" onClick={()=>navigator.clipboard?.writeText(answer)}>Copy Text</Button><Button variant="outline" onClick={()=>window.print()}>Save as PDF</Button></div><p className="mt-3 text-xs text-muted-foreground">AI-generated study notes; verify important facts with textbooks and instructors.</p></Card></div>}
       </div>}
     </Container>
   </>;
